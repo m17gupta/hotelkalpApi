@@ -1,0 +1,262 @@
+{% extends "v1/themes/light/base.html" %}
+{% from "v1/macros.html" import watermark, provider_signature, client_signature %}
+
+{% block title %}Work Proposal — {{ business.name }}{% endblock %}
+
+{% block extra_fonts %}
+
+{% endblock %}
+
+{% block header_icon %}fa-solid fa-file-lines{% endblock %}
+{% block header_title %}{{ business.name }} Proposal{% endblock %}
+
+{% block extra_styles %}
+  .proposal-wrapper { width: 100%; max-width: 210mm; margin: 0 auto 40px; }
+  .proposal { background: var(--bg-surface); border: 1px solid var(--border); position: relative; overflow: visible; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+  .proposal-page { min-height: 297mm; padding: 0 0 100px; position: relative; overflow: hidden; page-break-after: always; border-bottom: 1px solid var(--border); }
+  .proposal-page:last-child { border-bottom: none; }
+  .cover-content {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    min-height: 297mm; text-align: center; padding: 60px 48px;
+    background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 60%); position: relative;
+  }
+  .cover-content .cover-badge { display: inline-block; background: var(--accent); color: #ffffff; padding: 6px 20px; font-family: var(--font-heading); font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px; border-radius: 4px; }
+  .cover-content .cover-logo { width: 200px; margin-bottom: 32px; filter: brightness(0.9); }
+  .cover-content h1 { font-family: var(--font-heading); font-size: 42px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; letter-spacing: -1px; }
+  .cover-content .cover-subtitle { font-size: 18px; color: var(--text-secondary); margin-bottom: 40px; max-width: 500px; line-height: 1.5; }
+  .cover-meta { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; padding: 24px 32px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .cover-meta-item { text-align: center; }
+  .cover-meta-item .label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; }
+  .cover-meta-item .value { font-family: var(--font-heading); font-size: 14px; font-weight: 600; color: var(--text-primary); margin-top: 4px; }
+  .cover-footer-text { margin-top: 40px; font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+  .section-header { padding: 40px 48px 24px; display: flex; align-items: center; gap: 16px; }
+  .section-number { width: 40px; height: 40px; background: var(--accent); color: #ffffff; font-family: var(--font-heading); font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 6px; }
+  .section-header h2 { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--text-primary); }
+  .section-header .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-body { padding: 0 48px 32px; }
+  .section-body p { font-size: 13px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 14px; }
+  .section-body p strong { color: var(--text-primary); }
+  .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .scope-card { padding: 20px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }
+  .scope-card i { font-size: 24px; color: var(--accent); margin-bottom: 10px; }
+  .scope-card h4 { font-family: var(--font-heading); font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .scope-card p { font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+  .timeline { margin: 20px 0; }
+  .timeline-item { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-milestone { min-width: 100px; }
+  .timeline-milestone .phase { font-family: var(--font-heading); font-size: 12px; font-weight: 600; color: var(--accent); }
+  .timeline-milestone .duration { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .timeline-desc h4 { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .timeline-desc p { font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0; }
+  .pricing-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 12px; }
+  .pricing-table thead th { background: var(--bg-elevated); color: var(--text-primary); font-family: var(--font-heading); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 12px 14px; border-bottom: 2px solid var(--accent); text-align: left; }
+  .pricing-table thead th.right { text-align: right; }
+  .pricing-table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+  .pricing-table tbody td.right { text-align: right; }
+  .pricing-table tbody td strong { color: var(--text-primary); }
+  .pricing-table tfoot td { padding: 12px 14px; font-weight: 700; color: var(--text-primary); border-top: 2px solid var(--accent); }
+  .pricing-table tfoot td.right { text-align: right; color: var(--accent); }
+  .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .term-item { padding: 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }
+  .term-item h4 { font-family: var(--font-heading); font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+  .term-item p { font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+  .signature-section { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .sub-text { font-size: 11px; color: var(--text-muted); margin-top: 12px; }
+  .sub-text i { color: var(--accent); }
+
+  @media print {
+    .proposal-wrapper { margin: 0 !important; max-width: 100% !important; width: 100% !important; }
+    .proposal { box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+    .proposal-page { min-height: 297mm !important; height: 297mm !important; page-break-after: always !important; border-bottom: none !important; }
+    .cover-content { background: #f8f9fc !important; }
+    .scope-card, .term-item, .pricing-table thead th { background: #f1f4f9 !important; }
+    .watermark { opacity: 0.02 !important; }
+  }
+
+  @media screen and (max-width: 768px) {
+    .cover-content { padding: 40px 24px; }
+    .cover-content h1 { font-size: 28px; }
+    .section-header { padding: 24px 20px 16px; }
+    .section-body { padding: 0 20px 24px; }
+    .scope-grid, .terms-grid { grid-template-columns: 1fr; }
+    .signature-section { grid-template-columns: 1fr; }
+  }
+{% endblock %}
+
+{% block body_inner %}
+<div class="proposal-wrapper">
+  <div class="proposal">
+
+    {# ══ PAGE 1: Cover ══ #}
+    <div class="proposal-page">
+      {{ watermark(business.logo_url, business.logo_alt, "400px") }}
+      <div class="cover-content">
+        <div class="cover-badge">{{ proposal.badge_text }}</div>
+        <img src="{{ business.logo_url }}" alt="{{ business.name }} logo" class="cover-logo" style="width: 200px;">
+        <h1>{{ proposal.cover.heading | safe }}</h1>
+        <p class="cover-subtitle">{{ proposal.cover.subtitle }}</p>
+        <div class="cover-meta">
+          <div class="cover-meta-item">
+            <div class="label">Prepared For</div>
+            <div class="value">{{ proposal.client.name }}</div>
+          </div>
+          <div class="cover-meta-item">
+            <div class="label">Project Type</div>
+            <div class="value">{{ proposal.project.type }}</div>
+          </div>
+          <div class="cover-meta-item">
+            <div class="label">Date</div>
+            <div class="value">{{ proposal.date }}</div>
+          </div>
+          <div class="cover-meta-item">
+            <div class="label">Proposal ID</div>
+            <div class="value">{{ proposal.id }}</div>
+          </div>
+        </div>
+        <div class="cover-footer-text">
+          CONFIDENTIAL &bull; {{ business.name }} &bull; {{ business.email }} &bull; {{ business.phone }}
+        </div>
+      </div>
+    </div>
+
+    {# ══ Dynamic sections ══ #}
+    {% for section in proposal.sections %}
+    <div class="proposal-page">
+      {{ watermark(business.logo_url, business.logo_alt, "400px") }}
+      <div class="section-header">
+        <div class="section-number">{{ section.number }}</div>
+        <div class="section-line"></div>
+        <h2>{{ section.title }}</h2>
+      </div>
+      <div class="section-body">
+        {% for p in section.intro_paragraphs %}
+        <p>{{ p | replace("{business_name}", business.name) | replace("{project_name}", proposal.project.name) | safe }}</p>
+        {% endfor %}
+        {% if section.type in ("about_cards", "scope_cards") and section.cards %}
+        <div class="scope-grid">
+          {% for card in section.cards %}
+          <div class="scope-card">
+            <i class="{{ card.icon }}"></i>
+            <h4>{{ card.title }}</h4>
+            <p>{{ card.description }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if section.tech_stack is defined and section.tech_stack %}
+        <p class="sub-text">
+          <i class="fa-solid fa-check-circle" style="color: var(--success);"></i>
+          <strong style="color: var(--text-secondary);">Tech Stack:</strong> {{ section.tech_stack }}
+        </p>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+
+    {# ══ PAGE: Timeline ══ #}
+    <div class="proposal-page">
+      {{ watermark(business.logo_url, business.logo_alt, "400px") }}
+      <div class="section-header">
+        <div class="section-number">0{{ proposal.sections|length + 1 }}</div>
+        <div class="section-line"></div>
+        <h2>Project Timeline</h2>
+      </div>
+      <div class="section-body">
+        <p>We propose the following phased approach to ensure timely delivery and continuous feedback integration:</p>
+        <div class="timeline">
+          {% for item in proposal.timeline %}
+          <div class="timeline-item"{% if item.last is defined and item.last %} style="border-bottom: none;"{% endif %}>
+            <div class="timeline-milestone">
+              <div class="phase">{{ item.phase }}</div>
+              <div class="duration">{{ item.duration }}</div>
+            </div>
+            <div class="timeline-desc">
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {# ══ PAGE: Pricing ══ #}
+    <div class="proposal-page">
+      {{ watermark(business.logo_url, business.logo_alt, "400px") }}
+      <div class="section-header">
+        <div class="section-number">0{{ proposal.sections|length + 2 }}</div>
+        <div class="section-line"></div>
+        <h2>Investment &amp; Pricing</h2>
+      </div>
+      <div class="section-body">
+        <p>Below is the proposed pricing structure for the project. All prices are in <strong>Indian Rupees ({{ proposal.pricing.currency_symbol }})</strong> and exclusive of applicable taxes.</p>
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th style="width: 45%;">Deliverable / Milestone</th>
+              <th style="width: 15%;">Type</th>
+              <th style="width: 15%;" class="right">Qty</th>
+              <th style="width: 25%;" class="right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in proposal.pricing["items"] %}
+            <tr>
+              <td><strong>{{ item.deliverable }}</strong><br><span style="font-size: 10px; color: var(--text-muted);">{{ item.description }}</span></td>
+              <td>{{ item.type }}</td>
+              <td class="right">{{ item.qty }}</td>
+              <td class="right"><strong>{{ format_currency(item.amount) }}</strong></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total Project Investment (excl. taxes)</td>
+              <td class="right">{{ format_currency(proposal.pricing.total_excl_tax) }}</td>
+            </tr>
+            <tr style="border-top: 1px solid var(--border);">
+              <td colspan="3" style="font-size: 11px; color: var(--text-secondary); font-weight: 400;">Applicable GST @ {{ proposal.pricing.tax_rate }}%</td>
+              <td class="right" style="font-size: 11px; color: var(--text-secondary); font-weight: 400;">{{ format_currency(proposal.pricing.tax_amount) }}</td>
+            </tr>
+            <tr>
+              <td colspan="3" style="font-size: 16px;">Grand Total</td>
+              <td class="right" style="font-size: 16px;">{{ format_currency(proposal.pricing.grand_total) }}</td>
+            </tr>
+          </tfoot>
+        </table>
+        <p class="sub-text">
+          <i class="fa-solid fa-circle-info" style="color: var(--accent);"></i>
+          Payment terms: {{ proposal.pricing.payment_terms }}
+        </p>
+      </div>
+    </div>
+
+    {# ══ PAGE: Terms & Signature ══ #}
+    <div class="proposal-page">
+      {{ watermark(business.logo_url, business.logo_alt, "400px") }}
+      <div class="section-header">
+        <div class="section-number">0{{ proposal.sections|length + 3 }}</div>
+        <div class="section-line"></div>
+        <h2>Terms &amp; Agreement</h2>
+      </div>
+      <div class="section-body">
+        <p>This proposal is valid for <strong>30 days</strong> from the date of issue. The following terms and conditions shall govern the engagement:</p>
+        <div class="terms-grid">
+          {% for term in proposal.terms %}
+          <div class="term-item">
+            <h4>{{ term.title }}</h4>
+            <p>{{ term.description }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="signature-section">
+          {{ provider_signature(business.name) }}
+          {{ client_signature(proposal.client.name) }}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

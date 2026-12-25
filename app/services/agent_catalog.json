@@ -1,0 +1,469 @@
+{
+  "contract": "kalp-agent-catalog/v1",
+  "schemaVersion": 1,
+  "specialists": [
+    {
+      "id": "business-advisor",
+      "name": "Business Advisor",
+      "group": "Analyze",
+      "questions": [
+        {
+          "id": "stage",
+          "label": "Where is your business today?",
+          "type": "radio",
+          "options": [
+            "Exploring an idea",
+            "Preparing to launch",
+            "Already operating"
+          ]
+        },
+        {
+          "id": "offer",
+          "label": "What do you offer, and what problem does it solve?",
+          "type": "textarea"
+        },
+        {
+          "id": "audience",
+          "label": "Who is your ideal customer?",
+          "type": "text"
+        },
+        {
+          "id": "priority",
+          "label": "Which outcome matters most?",
+          "type": "select",
+          "options": [
+            "Validate demand",
+            "Clarify positioning",
+            "Increase revenue",
+            "Set measurable goals"
+          ]
+        },
+        {
+          "id": "constraints",
+          "label": "Anything else we should respect or avoid?",
+          "type": "textarea",
+          "optional": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "validate-my-business-idea",
+          "title": "Validate my business idea",
+          "category": "Strategy",
+          "description": "Assess opportunities, assumptions and next steps.",
+          "mode": "advisory"
+        },
+        {
+          "id": "define-my-value-proposition",
+          "title": "Define my value proposition",
+          "category": "Brand & identity",
+          "description": "Explain who you help and why customers choose you.",
+          "mode": "advisory"
+        },
+        {
+          "id": "create-a-one-page-business-plan",
+          "title": "Create a one-page business plan",
+          "category": "Strategy",
+          "description": "Bring your audience, offer and next steps together.",
+          "mode": "advisory"
+        },
+        {
+          "id": "set-quarterly-goals",
+          "title": "Set quarterly goals",
+          "category": "Decisions",
+          "description": "Choose focused outcomes and measurable milestones.",
+          "mode": "advisory"
+        }
+      ]
+    },
+    {
+      "id": "seo-consultant",
+      "name": "SEO Consultant",
+      "group": "Analyze",
+      "questions": [
+        {
+          "id": "site",
+          "label": "Do you have an existing website?",
+          "type": "radio",
+          "options": [
+            "Yes",
+            "Not yet"
+          ]
+        },
+        {
+          "id": "url",
+          "label": "What is your website URL?",
+          "type": "text",
+          "when": "site"
+        },
+        {
+          "id": "topic",
+          "label": "Which products, services or topics should we focus on?",
+          "type": "textarea"
+        },
+        {
+          "id": "market",
+          "label": "Which location and language are you targeting?",
+          "type": "text"
+        },
+        {
+          "id": "output",
+          "label": "What would be most useful?",
+          "type": "select",
+          "options": [
+            "Content opportunities",
+            "Page title drafts",
+            "Technical checklist"
+          ]
+        },
+        {
+          "id": "constraints",
+          "label": "Anything else we should respect or avoid?",
+          "type": "textarea",
+          "optional": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "find-content-opportunities",
+          "title": "Find content opportunities",
+          "category": "Research",
+          "description": "Explore the questions your audience is asking.",
+          "mode": "advisory"
+        },
+        {
+          "id": "draft-page-titles-and-descriptions",
+          "title": "Draft page titles and descriptions",
+          "category": "Content",
+          "description": "Create clear snippets from selected page content.",
+          "mode": "advisory"
+        },
+        {
+          "id": "review-page-seo",
+          "title": "Review page SEO",
+          "category": "Technical",
+          "description": "Prepare a prioritized checklist from supplied content.",
+          "mode": "advisory"
+        }
+      ]
+    },
+    {
+      "id": "legal-advisor",
+      "name": "Legal Advisor",
+      "group": "Analyze",
+      "questions": [
+        {
+          "id": "jurisdiction",
+          "label": "Which country or region should the draft cover?",
+          "type": "text"
+        },
+        {
+          "id": "business",
+          "label": "Describe your business and how customers use it.",
+          "type": "textarea"
+        },
+        {
+          "id": "data",
+          "label": "Do you collect personal information?",
+          "type": "radio",
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ]
+        },
+        {
+          "id": "dataDetails",
+          "label": "What information do you collect and why?",
+          "type": "textarea",
+          "when": "data"
+        },
+        {
+          "id": "relationship",
+          "label": "Who will use this document?",
+          "type": "select",
+          "options": [
+            "Consumers",
+            "Business customers",
+            "Both"
+          ]
+        },
+        {
+          "id": "constraints",
+          "label": "Anything else we should respect or avoid?",
+          "type": "textarea",
+          "optional": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "draft-a-privacy-policy",
+          "title": "Draft a privacy policy",
+          "category": "Policies",
+          "description": "Prepare a draft for qualified review.",
+          "mode": "advisory"
+        },
+        {
+          "id": "draft-terms-of-service",
+          "title": "Draft terms of service",
+          "category": "Contracts",
+          "description": "Outline obligations and questions for review.",
+          "mode": "advisory"
+        }
+      ]
+    },
+    {
+      "id": "creative-writer",
+      "name": "Creative Writer",
+      "group": "Create",
+      "questions": [
+        {
+          "id": "format",
+          "label": "What are we creating?",
+          "type": "radio",
+          "options": [
+            "Content calendar",
+            "Article or product story",
+            "Brand voice guide"
+          ]
+        },
+        {
+          "id": "audience",
+          "label": "Who are we writing for?",
+          "type": "text"
+        },
+        {
+          "id": "tone",
+          "label": "How should it sound?",
+          "type": "select",
+          "options": [
+            "Warm and conversational",
+            "Clear and professional",
+            "Bold and energetic",
+            "Educational"
+          ]
+        },
+        {
+          "id": "facts",
+          "label": "Which facts, themes or product details must we include?",
+          "type": "textarea"
+        },
+        {
+          "id": "constraints",
+          "label": "Anything else we should respect or avoid?",
+          "type": "textarea",
+          "optional": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "build-my-content-plan",
+          "title": "Build my content plan",
+          "category": "Content",
+          "description": "Create a focused editorial calendar.",
+          "mode": "advisory"
+        },
+        {
+          "id": "write-a-product-story",
+          "title": "Write a product story",
+          "category": "Content",
+          "description": "Turn product facts into useful copy.",
+          "mode": "advisory"
+        },
+        {
+          "id": "define-my-brand-voice",
+          "title": "Define my brand voice",
+          "category": "Brand voice",
+          "description": "Create a consistent writing guide.",
+          "mode": "advisory"
+        }
+      ]
+    },
+    {
+      "id": "customer-comms",
+      "name": "Customer Comms",
+      "group": "Create",
+      "questions": [
+        {
+          "id": "channel",
+          "label": "Where will this conversation happen?",
+          "type": "radio",
+          "options": [
+            "Email",
+            "WhatsApp",
+            "Support chat"
+          ]
+        },
+        {
+          "id": "context",
+          "label": "What did the customer say, and what happened?",
+          "type": "textarea"
+        },
+        {
+          "id": "resolution",
+          "label": "What outcome can you offer?",
+          "type": "text"
+        },
+        {
+          "id": "tone",
+          "label": "Choose the response tone.",
+          "type": "select",
+          "options": [
+            "Helpful and reassuring",
+            "Concise and practical",
+            "Apologetic and empathetic"
+          ]
+        },
+        {
+          "id": "constraints",
+          "label": "Anything else we should respect or avoid?",
+          "type": "textarea",
+          "optional": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "draft-a-customer-reply",
+          "title": "Draft a customer reply",
+          "category": "Support",
+          "description": "Prepare a helpful response from supplied context.",
+          "mode": "advisory"
+        },
+        {
+          "id": "write-a-follow-up-sequence",
+          "title": "Write a follow-up sequence",
+          "category": "Retention",
+          "description": "Plan thoughtful customer follow-ups.",
+          "mode": "advisory"
+        }
+      ]
+    },
+    {
+      "id": "marketing-planner",
+      "name": "Marketing Planner",
+      "group": "Grow",
+      "questions": [
+        {
+          "id": "goal",
+          "label": "What is the campaign goal?",
+          "type": "radio",
+          "options": [
+            "Launch a product",
+            "Generate leads",
+            "Grow awareness",
+            "Retain customers"
+          ]
+        },
+        {
+          "id": "offer",
+          "label": "Describe the offer and target audience.",
+          "type": "textarea"
+        },
+        {
+          "id": "channel",
+          "label": "Which channel should lead?",
+          "type": "select",
+          "options": [
+            "Social media",
+            "Email",
+            "Search",
+            "A mix of channels"
+          ]
+        },
+        {
+          "id": "budget",
+          "label": "What budget and resources are available?",
+          "type": "text"
+        },
+        {
+          "id": "date",
+          "label": "When do you want to launch?",
+          "type": "date",
+          "optional": true
+        },
+        {
+          "id": "constraints",
+          "label": "Anything else we should respect or avoid?",
+          "type": "textarea",
+          "optional": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "plan-a-launch-campaign",
+          "title": "Plan a launch campaign",
+          "category": "Campaigns",
+          "description": "Map your offer, audience, channels and timeline.",
+          "mode": "advisory"
+        },
+        {
+          "id": "build-my-channel-plan",
+          "title": "Build my channel plan",
+          "category": "Strategy",
+          "description": "Focus effort on channels that fit your business.",
+          "mode": "advisory"
+        }
+      ]
+    },
+    {
+      "id": "sales-outreach",
+      "name": "Sales & Outreach",
+      "group": "Grow",
+      "questions": [
+        {
+          "id": "task",
+          "label": "What would you like to work on?",
+          "type": "radio",
+          "options": [
+            "First introduction",
+            "Follow-up",
+            "Pipeline review"
+          ]
+        },
+        {
+          "id": "recipient",
+          "label": "Who are you reaching, and why are they a good fit?",
+          "type": "textarea"
+        },
+        {
+          "id": "offer",
+          "label": "What value can you offer them?",
+          "type": "text"
+        },
+        {
+          "id": "cta",
+          "label": "What next step should the draft suggest?",
+          "type": "select",
+          "options": [
+            "Reply with interest",
+            "Book a conversation",
+            "View a resource",
+            "Confirm the next action"
+          ]
+        },
+        {
+          "id": "constraints",
+          "label": "Anything else we should respect or avoid?",
+          "type": "textarea",
+          "optional": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "draft-an-introduction",
+          "title": "Draft an introduction",
+          "category": "Outreach",
+          "description": "Prepare a personal outreach draft for review.",
+          "mode": "advisory"
+        },
+        {
+          "id": "review-my-sales-pipeline",
+          "title": "Review my sales pipeline",
+          "category": "Pipeline",
+          "description": "Summarize supplied opportunities and next actions.",
+          "mode": "advisory"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ business.name }}{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  
+  {% block extra_fonts %}{% endblock %}
+
+  <!-- FontAwesome -->
+  
+
+  <style>
+    :root {
+      --bg-primary: {{ theme.bg_primary }};
+      --bg-surface: {{ theme.bg_surface }};
+      --bg-elevated: {{ theme.bg_elevated }};
+      --text-primary: {{ theme.text_primary }};
+      --text-secondary: {{ theme.text_secondary }};
+      --text-muted: {{ theme.text_muted }};
+      --accent: {{ theme.accent }};
+      --accent-hover: {{ theme.accent_hover }};
+      --accent-glow: rgba(37, 99, 235, 0.12);
+      --border: {{ theme.border }};
+      --border-light: {{ theme.border_light }};
+      --success: {{ theme.success }};
+      --warning: {{ theme.warning }};
+      --danger: {{ theme.danger }};
+      --font-heading: {{ theme.font_heading }};
+      --font-body: {{ theme.font_body }};
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       HEADER — Global controls (common across all templates)
+       ═══════════════════════════════════════════════════════════ */
+    #header {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .dashboard-header {
+      padding: 14px 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .dashboard-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dashboard-brand i {
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .dashboard-brand h2 {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .action-btn i {
+      font-size: 13px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BODY-OUTER — Content shell
+       ═══════════════════════════════════════════════════════════ */
+    #body-outer {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto 40px;
+    }
+
+    #body-outer.body-outer--email {
+      max-width: 640px;
+    }
+
+    #body-outer.body-outer--signature {
+      max-width: 640px;
+    }
+
+    /* ─── Watermark ─── */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .watermark img {
+      width: 380px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BODY-INNER — Dynamic content (differs per template)
+       ═══════════════════════════════════════════════════════════ */
+    #body-inner {
+      /* Each template styles its own inner content */
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FOOTER — Common document footer
+       ═══════════════════════════════════════════════════════════ */
+    #footer {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .footer-content {
+      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-content p {
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       A4 Print — Shared
+       ═══════════════════════════════════════════════════════════ */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .watermark {
+        opacity: 0.02 !important;
+      }
+      #body-outer {
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .action-btn {
+        border-radius: 0 !important;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      body { padding: 10px; }
+      #header { max-width: 100%; }
+      .dashboard-header { flex-direction: column; gap: 12px; padding: 12px 16px; }
+      #body-outer { max-width: 100% !important; }
+      #footer { max-width: 100%; }
+    }
+
+    {% block extra_styles %}{% endblock %}
+  .fa-solid::before,.fa-regular::before,.fa-brands::before{content:"◆";font-style:normal;}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;}}
+</style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       HEADER — Common Controls
+       ══════════════════════════════ -->
+  {% block header %}
+  
+  {% endblock %}
+
+  <!-- ══════════════════════════════
+       BODY-OUTER — Content Shell
+       ══════════════════════════════ -->
+  <div id="body-outer" class="body-outer{% block body_outer_class %}{% endblock %}">
+    {% block body_outer_top %}{% endblock %}
+
+    <!-- ─── BODY-INNER — Dynamic Content ─── -->
+    <div id="body-inner" class="body-inner">
+      {% block body_inner %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       FOOTER — Common / Override per Template
+       ══════════════════════════════ -->
+  {% block footer %}
+  <footer id="footer" class="footer no-print">
+    <div class="footer-content">
+      <p>&copy; {{ business.current_year }} {{ business.name }}. All rights reserved. &nbsp;|&nbsp; {{ business.tagline }}</p>
+    </div>
+  </footer>
+  {% endblock %}
+
+  {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+{% extends "v1/themes/dark/base.html" %}
+{% from "v1/macros.html" import watermark %}
+
+{% block title %}{{ business.name }} — Letterhead{% endblock %}
+
+{% block header_icon %}fa-solid fa-envelope-open-text{% endblock %}
+{% block header_title %}{{ business.name }} Letterhead{% endblock %}
+
+{% block extra_styles %}
+  .letterhead-wrapper { width: 100%; max-width: 210mm; margin: 0 auto 40px; }
+  .letterhead {
+    background: var(--bg-surface); border: 1px solid var(--border);
+    padding: 0; position: relative; overflow: hidden;
+    min-height: 297mm;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: fadeIn 0.5s ease forwards;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .lh-header {
+    background: var(--bg-elevated); border-bottom: 2px solid var(--accent);
+    padding: 32px 40px 28px;
+    display: flex; justify-content: space-between; align-items: flex-start; position: relative;
+  }
+  .lh-header::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 120px; height: 2px; background: var(--accent); box-shadow: 0 0 20px var(--accent-glow);
+  }
+  .lh-logo-area { display: flex; align-items: center; gap: 16px; }
+  .lh-logo { width: 160px; height: auto; }
+  .lh-company-details h1 {
+    font-family: var(--font-heading); font-size: 20px; font-weight: 700;
+    color: var(--text-primary); letter-spacing: -0.3px; margin-bottom: 3px;
+  }
+  .lh-company-details .tagline {
+    font-size: 11px; color: var(--accent); font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .lh-contact-header { text-align: right; font-size: 11px; color: var(--text-secondary); line-height: 1.7; }
+  .lh-contact-header strong { color: var(--text-primary); }
+  .lh-contact-header i { color: var(--accent); width: 14px; margin-right: 4px; }
+
+  .lh-body { padding: 48px 40px 100px; min-height: 500px; }
+  .lh-date {
+    text-align: right; font-size: 13px; color: var(--text-secondary);
+    margin-bottom: 32px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .lh-subject {
+    font-family: var(--font-heading); font-size: 20px; font-weight: 600;
+    color: var(--text-primary); margin-bottom: 24px;
+    padding-left: 16px; border-left: 3px solid var(--accent);
+  }
+  .lh-greeting { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.7; }
+  .lh-body p { font-size: 13.5px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 14px; }
+  .lh-body-content { max-width: 100%; }
+
+  .lh-signoff {
+    margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .lh-signoff-text { font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
+  .lh-signoff-text strong { color: var(--text-primary); }
+  .lh-signature-placeholder { text-align: center; width: 200px; padding-top: 10px; }
+  .lh-signature-line { width: 100%; height: 1px; background: var(--text-muted); margin-bottom: 8px; }
+  .lh-signature-name { font-family: var(--font-heading); font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .lh-signature-title { font-size: 11px; color: var(--accent); letter-spacing: 1px; }
+
+  .lh-footer {
+    background: var(--bg-elevated); border-top: 1px solid var(--border);
+    padding: 24px 40px; display: grid;
+    grid-template-columns: 1fr 1fr 1fr; gap: 24px;
+    font-size: 11px; color: var(--text-muted);
+    position: absolute; bottom: 0; left: 0; right: 0;
+  }
+  .lh-footer-col h4 {
+    font-family: var(--font-heading); font-size: 10px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px;
+  }
+  .lh-footer-col p { line-height: 1.6; margin-bottom: 3px; }
+  .lh-footer-col i { color: var(--accent); width: 14px; margin-right: 6px; }
+  .lh-footer-col a { color: var(--accent); text-decoration: none; }
+  .lh-footer-col a:hover { text-decoration: underline; }
+  .lh-footer-bottom {
+    grid-column: 1 / -1; text-align: center; padding-top: 12px;
+    border-top: 1px solid var(--border); font-size: 10px; color: var(--text-muted); letter-spacing: 0.5px;
+  }
+
+  @media print {
+    .letterhead-wrapper { margin: 0 !important; max-width: 100% !important; width: 100% !important; }
+    .letterhead {
+      box-shadow: none !important; border: none !important;
+      background: #fff !important; min-height: 297mm !important; height: 297mm !important;
+      page-break-inside: avoid !important;
+    }
+    .lh-header { background: #04060d !important; }
+    .lh-footer { background: #0a0e1a !important; }
+    .lh-company-details h1, .lh-contact-header strong, .lh-signature-name { color: #e9eefb !important; }
+    .lh-body { padding: 40px 40px 120px !important; }
+  }
+
+  @media screen and (max-width: 768px) {
+    .lh-header { flex-direction: column; gap: 16px; padding: 20px; }
+    .lh-contact-header { text-align: left; }
+    .lh-body { padding: 28px 20px 140px; }
+    .lh-footer { grid-template-columns: 1fr; padding: 20px; }
+    .lh-signoff { flex-direction: column; gap: 20px; align-items: flex-start; }
+  }
+{% endblock %}
+
+{% block body_inner %}
+<div class="letterhead-wrapper">
+  <div class="letterhead">
+    {{ watermark(business.logo_url, business.logo_alt) }}
+    <div class="lh-header">
+      <div class="lh-logo-area">
+        <img src="{{ business.logo_url }}" alt="{{ business.name }} logo" class="lh-logo" style="width: 180px;">
+      </div>
+      <div class="lh-contact-header">
+        <p><i class="fa-solid fa-location-dot"></i> {{ business.address_line1 }}, {{ business.address_line2 }}</p>
+        <p><i class="fa-solid fa-phone"></i> {{ business.phone }}</p>
+        <p><i class="fa-solid fa-envelope"></i> {{ business.email }}</p>
+        <p><i class="fa-solid fa-globe"></i> {{ business.website }}</p>
+      </div>
+    </div>
+    <div class="lh-body">
+      <div class="lh-date">Date: <strong>{{ letterhead.date }}</strong></div>
+      <div class="lh-subject">{{ letterhead.subject }}</div>
+      <div class="lh-body-content">
+        <p class="lh-greeting">{{ letterhead.greeting }}</p>
+        {% for paragraph in letterhead.body_paragraphs %}
+        <p>{{ paragraph | replace("{business_name}", business.name) }}</p>
+        {% endfor %}
+      </div>
+      <div class="lh-signoff">
+        <div class="lh-signoff-text">
+          {{ letterhead.signoff }}<br>
+          <strong>{{ business.name }}</strong>
+        </div>
+        <div class="lh-signature-placeholder">
+          
+          <div class="lh-signature-title">{{ business.name }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="lh-footer">
+      <div class="lh-footer-col">
+        <h4>Contact Us</h4>
+        <p><i class="fa-solid fa-location-dot"></i> {{ business.address_line1 }}<br>{{ business.address_line2 }}</p>
+        <p><i class="fa-solid fa-phone"></i> {{ business.phone }}</p>
+        <p><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ business.email }}">{{ business.email }}</a></p>
+      </div>
+      <div class="lh-footer-col">
+        <h4>Services</h4>
+        {% for service in business.services %}
+        <p>{{ service }}</p>
+        {% endfor %}
+      </div>
+      <div class="lh-footer-col">
+        <h4>Connect</h4>
+        <p><i class="fa-brands fa-linkedin-in"></i> {{ business.social.linkedin | replace("https://", "/") }}</p>
+        <p><i class="fa-brands fa-github"></i> {{ business.social.github | replace("https://", "/") }}</p>
+        <p><i class="fa-solid fa-globe"></i> {{ business.website }}</p>
+      </div>
+      <div class="lh-footer-bottom">
+        &copy; {{ business.current_year }} {{ business.name }}. All rights reserved. &nbsp;|&nbsp; {{ business.tagline }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

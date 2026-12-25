@@ -1,0 +1,336 @@
+{
+  "business": {
+    "name": "Your Business",
+    "tagline": "Thoughtful work. Lasting partnerships.",
+    "logo_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iNDgiPjxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjEyIiBmaWxsPSIjMjU2M2ViIi8+PHBhdGggZD0iTTEyIDI1bDggOCAxNi0xOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNjAiIHk9IjMwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiM2NDc0OGIiPllPVVIgQlJBTkQ8L3RleHQ+PC9zdmc+",
+    "logo_alt": "Your Business",
+    "email": "hello@example.com",
+    "phone": "+00 000 000 0000",
+    "phone_digits": "",
+    "website": "example.com",
+    "address_line1": "Business address",
+    "address_line2": "City, postal code",
+    "city": "City",
+    "state": "State",
+    "pincode": "",
+    "state_code": "",
+    "gstin": "",
+    "pan": "",
+    "bank": {
+      "account_name": "",
+      "account_number": "",
+      "bank_name": "",
+      "ifsc": "",
+      "branch": ""
+    },
+    "social": {
+      "linkedin": "https://example.com",
+      "github": "https://example.com",
+      "twitter": "https://example.com",
+      "youtube": "https://example.com"
+    },
+    "services": [
+      "AI & AI Chatbot Integration",
+      "Web & Mobile Development",
+      "UI/UX Design",
+      "Digital Infrastructure"
+    ],
+    "current_year": 2026
+  },
+  "invoice": {
+    "number": "INV-SAMPLE-001",
+    "date": "September 8, 2026",
+    "due_date": "October 8, 2026",
+    "po_reference": "As per agreement",
+    "place_of_supply": "",
+    "badge_text": "SAMPLE INVOICE",
+    "client": {
+      "name": "Sample Client",
+      "address_line1": "Client address",
+      "address_line2": "City, postal code",
+      "state_code": "",
+      "gstin": ""
+    },
+    "items": [
+      {
+        "sno": 1,
+        "name": "Professional services",
+        "description": "Project delivery and support",
+        "qty": 1,
+        "rate": 10000,
+        "amount": 10000
+      },
+      {
+        "sno": 2,
+        "name": "Additional services",
+        "description": "Optional project support",
+        "qty": 2,
+        "rate": 2500,
+        "amount": 5000
+      }
+    ],
+    "tax": {
+      "cgst_rate": 0,
+      "sgst_rate": 0,
+      "igst_rate": 0,
+      "cgst_amount": 0,
+      "sgst_amount": 0,
+      "igst_amount": 0
+    },
+    "totals": {
+      "taxable_value": 15000,
+      "total_payable": 15000,
+      "amount_in_words": "INR Fifteen Thousand Only"
+    },
+    "terms": [
+      "Sample data — replace before issuing.",
+      "Payment due within 30 days of invoice date."
+    ],
+    "show_bank_details": false
+  },
+  "proposal": {
+    "id": "PROP-SAMPLE-001",
+    "date": "September 8, 2026",
+    "valid_until": "October 8, 2026",
+    "badge_text": "WORK PROPOSAL",
+    "client": {
+      "name": "Sample Client"
+    },
+    "project": {
+      "name": "Business project",
+      "type": "Professional services"
+    },
+    "cover": {
+      "heading": "Digital Infrastructure<br>for Modern Businesses",
+      "subtitle": "A comprehensive proposal for transforming your business operations into scalable digital infrastructure."
+    },
+    "sections": [
+      {
+        "number": "01",
+        "title": "About Us",
+        "intro_paragraphs": [
+          "<strong>{business_name}</strong> is a technology collective focused on building digital infrastructure for modern businesses. We specialize in AI/ML integration, enterprise architecture, web and mobile development, and UI/UX design.",
+          "Founded with the mission to turn fragmented business operations into scalable digital infrastructure, we work with startups, SMEs, and enterprises to deliver production-ready systems that are engineered for scale.",
+          "Our approach is built on three core principles:"
+        ],
+        "type": "about_cards",
+        "cards": [
+          {
+            "icon": "fa-solid fa-shield-halved",
+            "title": "Security by Design",
+            "description": "Every system we build follows security-first architecture. All technical consultations are covered by a standard Mutual NDA."
+          },
+          {
+            "icon": "fa-solid fa-gauge-high",
+            "title": "Engineered for Scale",
+            "description": "We build systems that grow with your business — from MVP to enterprise-grade infrastructure handling millions of requests."
+          },
+          {
+            "icon": "fa-solid fa-microchip",
+            "title": "AI-First Development",
+            "description": "From LLM integration to custom AI agents, we leverage cutting-edge technology to give your business a competitive edge."
+          },
+          {
+            "icon": "fa-solid fa-arrow-rotate-right",
+            "title": "Rapid Iteration",
+            "description": "We follow agile methodologies with quick feedback loops, turning concepts into functional MVPs in record time."
+          }
+        ],
+        "tech_stack": "React, Next.js, Node.js, Express.js, Java, Python, MongoDB, MySQL, Tailwind CSS, Bootstrap, Material UI"
+      },
+      {
+        "number": "02",
+        "title": "Scope of Work",
+        "intro_paragraphs": [
+          "Based on our initial consultation and understanding of your requirements, we propose the following scope of work for <strong>{project_name}</strong>:"
+        ],
+        "type": "scope_cards",
+        "cards": [
+          {
+            "icon": "fa-solid fa-sitemap",
+            "title": "Architecture & Planning",
+            "description": "System architecture design, tech stack finalization, database schema design, API planning, and infrastructure setup."
+          },
+          {
+            "icon": "fa-solid fa-pen-ruler",
+            "title": "UI/UX Design",
+            "description": "User research, wireframing, interactive prototyping, design system creation, and responsive UI components."
+          },
+          {
+            "icon": "fa-solid fa-code",
+            "title": "Frontend Development",
+            "description": "Component-based development with React/Next.js, state management, API integration, and performance optimization."
+          },
+          {
+            "icon": "fa-solid fa-server",
+            "title": "Backend & API Development",
+            "description": "RESTful/GraphQL API development, authentication, authorization, database integration, and third-party service integration."
+          },
+          {
+            "icon": "fa-solid fa-robot",
+            "title": "AI/ML Integration",
+            "description": "LLM integration, custom AI agent development, chatbot implementation, and machine learning model deployment."
+          },
+          {
+            "icon": "fa-solid fa-cloud-upload-alt",
+            "title": "Deployment & DevOps",
+            "description": "CI/CD pipeline setup, cloud deployment (AWS/GCP/Azure), monitoring, logging, and ongoing maintenance."
+          }
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "phase": "Phase 1",
+        "duration": "Weeks 1-2",
+        "title": "Discovery & Planning",
+        "description": "Requirements gathering, system architecture design, tech stack finalization, and project roadmap creation."
+      },
+      {
+        "phase": "Phase 2",
+        "duration": "Weeks 3-5",
+        "title": "Design & Prototyping",
+        "description": "UI/UX design, wireframing, interactive prototyping, design system creation, and client review."
+      },
+      {
+        "phase": "Phase 3",
+        "duration": "Weeks 6-10",
+        "title": "Core Development",
+        "description": "Frontend and backend development, API integration, database setup, and component building."
+      },
+      {
+        "phase": "Phase 4",
+        "duration": "Weeks 11-12",
+        "title": "Testing & Deployment",
+        "description": "QA testing, performance optimization, CI/CD setup, cloud deployment, and final delivery."
+      },
+      {
+        "phase": "Phase 5",
+        "duration": "Ongoing",
+        "title": "Support & Maintenance",
+        "description": "Post-launch monitoring, bug fixes, performance tuning, and feature enhancements as needed.",
+        "last": true
+      }
+    ],
+    "pricing": {
+      "currency_symbol": "₹",
+      "tax_rate": 18,
+      "tax_amount": 131400.0,
+      "total_excl_tax": 730000.0,
+      "grand_total": 861400.0,
+      "payment_terms": "50% advance, 30% on first delivery, 20% on project completion.",
+      "items": [
+        {
+          "deliverable": "Architecture & Planning",
+          "description": "System design, schema, API planning",
+          "type": "Fixed",
+          "qty": "1",
+          "amount": 50000
+        },
+        {
+          "deliverable": "UI/UX Design",
+          "description": "Wireframes, prototypes, design system",
+          "type": "Fixed",
+          "qty": "1",
+          "amount": 80000
+        },
+        {
+          "deliverable": "Frontend Development",
+          "description": "React/Next.js components & pages",
+          "type": "Hourly",
+          "qty": "120 hrs",
+          "amount": 300000
+        },
+        {
+          "deliverable": "Backend Development",
+          "description": "APIs, auth, database, integrations",
+          "type": "Hourly",
+          "qty": "80 hrs",
+          "amount": 200000
+        },
+        {
+          "deliverable": "Testing & Deployment",
+          "description": "QA, CI/CD, cloud deployment",
+          "type": "Fixed",
+          "qty": "1",
+          "amount": 60000
+        },
+        {
+          "deliverable": "Project Management",
+          "description": "Communication, reporting, coordination",
+          "type": "Fixed",
+          "qty": "1",
+          "amount": 40000
+        }
+      ]
+    },
+    "terms": [
+      {
+        "title": "Terms",
+        "description": "Replace with the terms agreed with your client."
+      }
+    ]
+  },
+  "letterhead": {
+    "date": "September 8, 2026",
+    "subject": "A new partnership",
+    "recipient_name": "[Recipient Name]",
+    "greeting": "Dear Sample Client,",
+    "body_paragraphs": [
+      "Thank you for the opportunity to work together.",
+      "At {business_name}, we look forward to helping you achieve your goals.",
+      "Please contact us to discuss the next steps."
+    ],
+    "sender_name": "Authorized Signatory",
+    "sender_title": "",
+    "sender_company": true,
+    "signoff": "Sincerely,"
+  },
+  "email": {
+    "preheader": "An update from your business",
+    "hero_icon": "fa-solid fa-rocket",
+    "heading": "Your Project is Ready for Launch",
+    "subtitle": "We've completed the development and deployment of your digital infrastructure. Everything is engineered for scale.",
+    "recipient_name": "[Client Name]",
+    "body_paragraphs": [
+      "Thank you for choosing <strong>{business_name}</strong> as your technology partner. We are pleased to inform you that the following milestones have been completed as per the project timeline:",
+      "Our team has worked diligently to ensure every component meets our rigorous quality standards — from architecture and security to performance optimization. As always, we've followed a <strong>Security by Design</strong> approach throughout.",
+      "Please find the project deliverables attached to this email. You can also access the live dashboard and documentation via the link below."
+    ],
+    "cta_text": "View Project Dashboard →",
+    "cta_url": "#",
+    "features": [
+      {
+        "icon": "fa-solid fa-shield-halved",
+        "title": "Security by Design",
+        "description": "Enterprise-grade security baked into every layer of your infrastructure."
+      },
+      {
+        "icon": "fa-solid fa-gauge-high",
+        "title": "Engineered for Scale",
+        "description": "Architected to grow with your business, handling increased load seamlessly."
+      },
+      {
+        "icon": "fa-solid fa-headset",
+        "title": "24/7 Support",
+        "description": "Our team is always available to ensure your systems run smoothly."
+      }
+    ],
+    "social_links": [],
+    "unsubscribe_url": "#",
+    "disclaimer": "You received this sample email from {business_name}.",
+    "inline_hero_emoji": "🚀"
+  },
+  "signature": {
+    "person": {
+      "name": "Your Name",
+      "title": "Your Role"
+    },
+    "show_tagline": true,
+    "social_links": []
+  },
+  "currency": {
+    "symbol": "₹",
+    "grouping": "indian"
+  }
+}

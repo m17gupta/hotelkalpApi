@@ -1,0 +1,144 @@
+{
+  "business": {
+    "name": "Your Business",
+    "tagline": "",
+    "logo_url": "",
+    "logo_alt": "Business logo",
+    "email": "",
+    "phone": "",
+    "website": "",
+    "address_line1": "",
+    "address_line2": "",
+    "gstin": "",
+    "tax_id": ""
+  },
+  "currency": {
+    "symbol": "₹",
+    "code": "INR",
+    "grouping": "indian"
+  },
+  "invoice": {
+    "billing_kind": "general",
+    "layout": "standard",
+    "number": "DRAFT",
+    "date": "",
+    "due_date": "",
+    "po_reference": "",
+    "place_of_supply": "",
+    "badge_text": "DRAFT INVOICE",
+    "shipping_address": "",
+    "client": {
+      "name": "",
+      "address_line1": "",
+      "address_line2": "",
+      "gstin": ""
+    },
+    "items": [
+      {
+        "name": "",
+        "description": "",
+        "sku": "",
+        "hsn": "",
+        "qty": 1,
+        "rate": 0
+      }
+    ],
+    "tax": {
+      "enabled": false,
+      "cgst_rate": 0,
+      "sgst_rate": 0,
+      "igst_rate": 0
+    },
+    "totals": {},
+    "terms": [
+      "Review the recipient, charges, tax settings and payment terms before use."
+    ]
+  },
+  "proposal": {
+    "heading": "A proposal for your business",
+    "subtitle": "Scope, delivery and commercial terms",
+    "client": {
+      "name": "",
+      "signatory": ""
+    },
+    "project": "",
+    "id": "DRAFT",
+    "date": "",
+    "valid_until": "",
+    "confidentiality": "Prepared for review",
+    "sections": [
+      {
+        "title": "Scope of Work",
+        "paragraphs": [
+          "Describe the agreed objectives and scope."
+        ],
+        "cards": [
+          {
+            "title": "Deliverable",
+            "description": "Describe the outcome and acceptance criteria."
+          }
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "name": "Discovery",
+        "description": "Confirm scope and delivery milestones.",
+        "schedule": ""
+      }
+    ],
+    "pricing": [
+      {
+        "description": "Agreed deliverables",
+        "amount": 0
+      }
+    ],
+    "pricing_note": "Confirm applicable taxes and payment terms separately.",
+    "terms": [
+      "Subject to agreement by both parties."
+    ],
+    "provider": {
+      "name": "",
+      "role": ""
+    }
+  },
+  "letterhead": {
+    "recipient": {
+      "name": "",
+      "address": ""
+    },
+    "date": "",
+    "reference": "",
+    "subject": "Business correspondence",
+    "salutation": "Dear recipient,",
+    "paragraphs": [
+      "Write your message here."
+    ],
+    "closing": "Sincerely,",
+    "signatory": {
+      "name": "",
+      "role": "",
+      "image_url": ""
+    }
+  },
+  "email": {
+    "subject": "An update from our team",
+    "heading": "Let’s keep you informed",
+    "greeting": "Hello,",
+    "paragraphs": [
+      "Write your business update here."
+    ],
+    "action": {
+      "url": "",
+      "label": "Learn more"
+    },
+    "closing": "Kind regards,"
+  },
+  "signature": {
+    "name": "Your Name",
+    "role": "Your Role",
+    "email": "",
+    "phone": "",
+    "disclaimer": ""
+  }
+}

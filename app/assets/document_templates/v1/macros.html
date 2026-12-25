@@ -1,0 +1,72 @@
+{#
+  =============================================================================
+    MACROS — Reusable Jinja components for Business document templates
+    NOTE: format_currency is provided by the Python data layer (sample_data.py)
+    via get_full_context(). Use {{ format_currency(amount) }} directly.
+  =============================================================================
+#}
+
+
+{#
+  ─── Render social media links ───
+  Usage: {{ social_links(links_array) }}
+  links_array: [{ "icon": "fa-brands fa-linkedin-in", "url": "#" }]
+#}
+{% macro social_links(links, container_class="email-social") %}
+<div class="{{ container_class }}" style="text-align: center; padding: 24px 32px; border-top: 1px solid var(--border);">
+  {% for link in links %}
+  <a href="{{ link.url }}" style="display: inline-block; width: 36px; height: 36px; line-height: 36px; text-align: center; color: var(--text-muted); font-size: 16px; margin: 0 6px; border: 1px solid var(--border); text-decoration: none;">
+    <i class="{{ link.icon }}"></i>
+  </a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+
+{#
+  ─── Provider signature block (uses signature PNG) ───
+#}
+{% macro provider_signature(company_name, title="Authorized Signatory") %}
+<div class="inv-signature-block sig-box" style="text-align: center; min-width: 200px;">
+  <div class="sig-line" style="width: 180px; height: 1px; background: var(--text-muted); margin: 0 auto 6px;"></div>
+  
+  <div class="sig-title" style="font-size: 10px; color: var(--text-muted); letter-spacing: 1px;">{{ title }}</div>
+</div>
+{% endmacro %}
+
+
+{#
+  ─── Client signature block ───
+#}
+{% macro client_signature(company_name) %}
+<div class="signature-box" style="text-align: center; padding: 20px;">
+  <div class="sig-line" style="width: 200px; height: 1px; background: var(--text-muted); margin: 0 auto 8px;"></div>
+  <div class="sig-name" style="font-family: var(--font-body); font-size: 18px; color: var(--text-secondary); letter-spacing: 0.5px;">___________________</div>
+  <div class="sig-title" style="font-size: 10px; color: var(--text-muted); letter-spacing: 1px; margin-top: 4px;">Client Signature</div>
+  <div class="sig-company" style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">{{ company_name }}</div>
+</div>
+{% endmacro %}
+
+
+{#
+  ─── Invoice details grid ───
+  Usage: {{ detail_grid({"Invoice No:": "INV-001", "Date:": "2026-07-14"}) }}
+#}
+{% macro detail_grid(items, dt_class="dt", dd_class="dd") %}
+<div class="inv-details-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; font-size: 12px;">
+  {% for label, value in items.items() %}
+  <span class="{{ dt_class }}" style="color: var(--text-muted);">{{ label }}</span>
+  <span class="{{ dd_class }}" style="color: var(--text-primary); font-weight: 500; text-align: right;">{{ value }}</span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+
+{#
+  ─── Watermark overlay ───
+#}
+{% macro watermark(logo_url, logo_alt, width="380px") %}
+<div class="watermark">
+  <img src="{{ logo_url }}" alt="{{ logo_alt }}" style="width: {{ width }}; opacity: 0.15;">
+</div>
+{% endmacro %}

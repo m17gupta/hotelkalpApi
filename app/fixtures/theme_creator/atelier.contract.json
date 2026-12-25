@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "renderer": "amali-storefront/1",
+  "rendererAliases": [
+    "amali-storefront/1",
+    "atelier-storefront/1"
+  ],
+  "modes": [
+    "theme",
+    "project"
+  ],
+  "sourceTypes": [
+    "atelier-design-json",
+    "kalp-package-json"
+  ],
+  "unsupportedSourceTypes": [
+    "url",
+    "arbitrary-source-archive"
+  ],
+  "tokens": {
+    "colors": {
+      "primary": {
+        "type": "color"
+      },
+      "primaryLight": {
+        "type": "color"
+      },
+      "primaryDark": {
+        "type": "color"
+      },
+      "primaryHover": {
+        "type": "color"
+      },
+      "secondary": {
+        "type": "color"
+      },
+      "accent": {
+        "type": "color"
+      },
+      "violet": {
+        "type": "color"
+      },
+      "background": {
+        "type": "color"
+      },
+      "surface": {
+        "type": "color"
+      },
+      "card": {
+        "type": "color"
+      },
+      "text": {
+        "type": "color"
+      },
+      "textSecondary": {
+        "type": "color"
+      },
+      "textMuted": {
+        "type": "color"
+      },
+      "border": {
+        "type": "color"
+      },
+      "borderHover": {
+        "type": "color"
+      },
+      "success": {
+        "type": "color"
+      },
+      "warning": {
+        "type": "color"
+      },
+      "danger": {
+        "type": "color"
+      },
+      "info": {
+        "type": "color"
+      },
+      "accentHover": {
+        "type": "color"
+      },
+      "overlay": {
+        "type": "color"
+      },
+      "glass": {
+        "type": "color"
+      },
+      "heroText": {
+        "type": "color"
+      },
+      "footerText": {
+        "type": "color"
+      },
+      "script": {
+        "type": "color"
+      }
+    },
+    "typography": {
+      "headingFont": {
+        "type": "enum",
+        "values": [
+          "Boska",
+          "Gambetta",
+          "Melodrama",
+          "Aviano Sans"
+        ]
+      },
+      "bodyFont": {
+        "type": "enum",
+        "values": [
+          "Switzer",
+          "General Sans"
+        ]
+      },
+      "scriptFont": {
+        "type": "enum",
+        "values": [
+          "Boska Italic",
+          "Gambetta Italic"
+        ]
+      },
+      "headingScale": {
+        "type": "number",
+        "min": 0.85,
+        "max": 1.1
+      },
+      "scriptScale": {
+        "type": "number",
+        "min": 0.8,
+        "max": 1.1
+      }
+    },
+    "layout": {
+      "sectionPadding": {
+        "type": "length",
+        "unit": "px",
+        "min": 55,
+        "max": 160
+      },
+      "pageGutter": {
+        "type": "length",
+        "unit": "%",
+        "min": 3,
+        "max": 10
+      }
+    },
+    "buttons": {
+      "radius": {
+        "type": "length",
+        "unit": "px",
+        "min": 0,
+        "max": 9999
+      },
+      "primaryBackground": {
+        "type": "color"
+      },
+      "primaryText": {
+        "type": "color"
+      },
+      "primaryHover": {
+        "type": "color"
+      }
+    },
+    "forms": {
+      "inputRadius": {
+        "type": "length",
+        "unit": "px",
+        "min": 0,
+        "max": 22
+      },
+      "inputBackground": {
+        "type": "color"
+      },
+      "inputText": {
+        "type": "color"
+      },
+      "inputBorder": {
+        "type": "color"
+      },
+      "inputFocusBorder": {
+        "type": "color"
+      },
+      "inputPlaceholder": {
+        "type": "color"
+      }
+    },
+    "radius": {
+      "xl": {
+        "type": "length",
+        "unit": "px",
+        "min": 0,
+        "max": 40
+      }
+    },
+    "motion": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "revealDuration": {
+        "type": "number",
+        "min": 300,
+        "max": 1800
+      },
+      "revealDistance": {
+        "type": "number",
+        "min": 0,
+        "max": 60
+      },
+      "overlayDuration": {
+        "type": "number",
+        "min": 100,
+        "max": 900
+      },
+      "imageTransition": {
+        "type": "number",
+        "min": 400,
+        "max": 2500
+      },
+      "slideInterval": {
+        "type": "number",
+        "min": 4000,
+        "max": 15000
+      },
+      "imageScale": {
+        "type": "number",
+        "min": 1,
+        "max": 1.1
+      },
+      "parallaxAmount": {
+        "type": "number",
+        "min": 0,
+        "max": 60
+      },
+      "easing": {
+        "type": "enum",
+        "values": [
+          "cubic-bezier(.22,.68,0,1)",
+          "cubic-bezier(.77,0,.26,1)",
+          "ease-in-out"
+        ]
+      }
+    },
+    "appearance": {
+      "version": {
+        "type": "enum",
+        "values": [
+          "atelier",
+          "amali",
+          "gallery"
+        ]
+      },
+      "hero": {
+        "type": "enum",
+        "values": [
+          "split",
+          "immersive",
+          "framed"
+        ]
+      },
+      "footer": {
+        "type": "enum",
+        "values": [
+          "editorial",
+          "reference",
+          "minimal"
+        ]
+      },
+      "header": {
+        "type": "enum",
+        "values": [
+          "static",
+          "compact"
+        ]
+      },
+      "icons": {
+        "type": "enum",
+        "values": [
+          "fine",
+          "rounded",
+          "geometric"
+        ]
+      },
+      "motionStyle": {
+        "type": "enum",
+        "values": [
+          "subtle",
+          "cinematic",
+          "still"
+        ]
+      },
+      "imageSet": {
+        "type": "enum",
+        "values": [
+          "campaign",
+          "texture",
+          "accessories"
+        ]
+      },
+      "heroOverlay": {
+        "type": "number",
+        "min": 20,
+        "max": 70
+      },
+      "productRatio": {
+        "type": "enum",
+        "values": [
+          "portrait",
+          "square"
+        ]
+      },
+      "productCard": {
+        "type": "enum",
+        "values": [
+          "minimal",
+          "outlined"
+        ]
+      }
+    }
+  },
+  "features": [
+    {
+      "key": "commerce.catalog",
+      "status": "sample-preview",
+      "requiresCalibration": true
+    },
+    {
+      "key": "commerce.cart",
+      "status": "sample-preview",
+      "requiresCalibration": true
+    },
+    {
+      "key": "commerce.checkout",
+      "status": "sample-preview",
+      "requiresCalibration": true
+    },
+    {
+      "key": "customer.account",
+      "status": "sample-preview",
+      "requiresCalibration": true
+    },
+    {
+      "key": "cms.forms",
+      "status": "sample-preview",
+      "requiresCalibration": true
+    },
+    {
+      "key": "site.search",
+      "status": "sample-preview",
+      "requiresCalibration": true
+    }
+  ],
+  "catalog": {
+    "schemaVersion": 1,
+    "palettes": [
+      {
+        "id": "olive",
+        "name": "Olive & oat",
+        "palette": {
+          "primary": "#252C24",
+          "secondary": "#DFE3D5",
+          "background": "#F8F7F2",
+          "text": "#282B26",
+          "textSecondary": "#626A5D",
+          "script": "#687158",
+          "accent": "#858C73",
+          "glass": "#3F493D"
+        }
+      },
+      {
+        "id": "rose",
+        "name": "Rose & espresso",
+        "palette": {
+          "primary": "#352B2A",
+          "secondary": "#E8D9D6",
+          "background": "#FAF3EF",
+          "text": "#3B302F",
+          "textSecondary": "#75605D",
+          "script": "#9A7270",
+          "accent": "#A87E79",
+          "glass": "#69514D"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink & parchment",
+        "palette": {
+          "primary": "#252B32",
+          "secondary": "#D8DCE0",
+          "background": "#F2F3F0",
+          "text": "#2A3037",
+          "textSecondary": "#596574",
+          "script": "#647383",
+          "accent": "#8392A3",
+          "glass": "#424D5A"
+        }
+      }
+    ],
+    "fonts": [
+      {
+        "id": "boska",
+        "name": "Boska + Switzer \u00b7 Modern editorial",
+        "headingFont": "Boska",
+        "bodyFont": "Switzer",
+        "scriptFont": "Boska Italic"
+      },
+      {
+        "id": "gambetta",
+        "name": "Gambetta + General Sans \u00b7 Warm atelier",
+        "headingFont": "Gambetta",
+        "bodyFont": "General Sans",
+        "scriptFont": "Gambetta Italic"
+      },
+      {
+        "id": "melodrama",
+        "name": "Melodrama + Switzer \u00b7 Fashion statement",
+        "headingFont": "Melodrama",
+        "bodyFont": "Switzer",
+        "scriptFont": "Boska Italic"
+      },
+      {
+        "id": "reference",
+        "name": "Aviano + Switzer \u00b7 Amali signature",
+        "headingFont": "Aviano Sans",
+        "bodyFont": "Switzer",
+        "scriptFont": "Boska Italic"
+      }
+    ],
+    "versions": [
+      {
+        "id": "atelier",
+        "name": "Atelier Editorial",
+        "description": "Open space, a split campaign, quiet olive tones.",
+        "hero": "split",
+        "footer": "editorial",
+        "palette": "olive",
+        "font": "boska",
+        "icons": "fine",
+        "motionStyle": "subtle",
+        "imageSet": "campaign",
+        "overrides": {
+          "buttons": {
+            "radius": "0px"
+          },
+          "layout": {
+            "sectionPadding": "95px"
+          }
+        }
+      },
+      {
+        "id": "amali",
+        "name": "Amali Immersive",
+        "description": "Cinematic imagery and a restrained signature footer.",
+        "hero": "immersive",
+        "footer": "reference",
+        "palette": "ink",
+        "font": "reference",
+        "icons": "rounded",
+        "motionStyle": "cinematic",
+        "imageSet": "campaign",
+        "overrides": {
+          "colors": {
+            "heroText": "#FFFFFF",
+            "primary": "#1A2026",
+            "footerText": "#F5F3EE",
+            "secondary": "#DAD0C1",
+            "glass": "#304751"
+          },
+          "buttons": {
+            "radius": "9999px",
+            "primaryBackground": "#597C91",
+            "primaryText": "#FFFFFF",
+            "primaryHover": "#45697D"
+          },
+          "typography": {
+            "headingScale": 0.95
+          },
+          "layout": {
+            "sectionPadding": "105px"
+          }
+        }
+      },
+      {
+        "id": "gallery",
+        "name": "Gallery House",
+        "description": "A framed campaign, warm rose, expressive proportions.",
+        "hero": "framed",
+        "footer": "minimal",
+        "palette": "rose",
+        "font": "gambetta",
+        "icons": "geometric",
+        "motionStyle": "subtle",
+        "imageSet": "texture",
+        "overrides": {
+          "buttons": {
+            "radius": "6px"
+          },
+          "layout": {
+            "sectionPadding": "95px"
+          }
+        }
+      }
+    ],
+    "heroes": [
+      {
+        "id": "split",
+        "name": "Editorial split",
+        "note": "Copy and campaign in balance."
+      },
+      {
+        "id": "immersive",
+        "name": "Amali immersive",
+        "note": "Full image, centred statement, soft glass."
+      },
+      {
+        "id": "framed",
+        "name": "Gallery frame",
+        "note": "An art-directed image with generous borders."
+      }
+    ],
+    "imageSets": [
+      {
+        "id": "campaign",
+        "name": "Soft structure",
+        "description": "Architecture, ivory tailoring, warm light.",
+        "images": [
+          "/images/campaign.jpg",
+          "/images/tailoring.jpg",
+          "/images/knit.jpg"
+        ],
+        "editorial": "/images/tailoring.jpg",
+        "alts": [
+          "A model in an ivory suit in an architectural setting",
+          "An ivory tailored silhouette",
+          "Soft oatmeal knitwear"
+        ],
+        "labels": [
+          "The soft structure edit",
+          "Tailoring, with a little ease",
+          "A softer everyday"
+        ],
+        "hrefs": [
+          "/product/linen-blazer",
+          "/category/tailoring",
+          "/category/knitwear"
+        ]
+      },
+      {
+        "id": "texture",
+        "name": "The tactile edit",
+        "description": "Soft knits, natural colour, close details.",
+        "images": [
+          "/images/knit-detail.jpg",
+          "/images/knit.jpg",
+          "/images/tailoring-detail.jpg"
+        ],
+        "editorial": "/images/knit-detail.jpg",
+        "alts": [
+          "A close view of a soft oatmeal knit",
+          "Relaxed oatmeal knitwear",
+          "A detail of ivory tailoring"
+        ],
+        "labels": [
+          "A study in texture",
+          "The knitwear edit",
+          "Considered details"
+        ],
+        "hrefs": [
+          "/category/knitwear",
+          "/category/knitwear",
+          "/category/tailoring"
+        ]
+      },
+      {
+        "id": "accessories",
+        "name": "Objects of desire",
+        "description": "Sculptural bags and considered gold accents.",
+        "images": [
+          "/images/top-handle.jpg",
+          "/images/tote.jpg",
+          "/images/earrings.jpg"
+        ],
+        "editorial": "/images/tote.jpg",
+        "alts": [
+          "A sculptural cognac top handle bag",
+          "A tan everyday carryall",
+          "Organic gold hoop earrings"
+        ],
+        "labels": [
+          "Objects of desire",
+          "An everyday companion",
+          "The finishing touch"
+        ],
+        "hrefs": [
+          "/product/sculpted-top-handle",
+          "/product/city-carryall",
+          "/product/organic-gold-hoops"
+        ]
+      }
+    ],
+    "structures": [
+      {
+        "id": "full",
+        "name": "Complete storefront",
+        "description": "Campaign, categories, new arrivals, editorial, accessories, services and newsletter.",
+        "sections": [
+          "fashion-hero",
+          "shop-by-category",
+          "new-arrivals",
+          "the-soft-structure",
+          "finishing-touches",
+          "our-approach",
+          "newsletter"
+        ]
+      },
+      {
+        "id": "capsule",
+        "name": "Capsule collection",
+        "description": "A concise campaign, categories, new arrivals and newsletter.",
+        "sections": [
+          "fashion-hero",
+          "shop-by-category",
+          "new-arrivals",
+          "newsletter"
+        ]
+      },
+      {
+        "id": "editorial",
+        "name": "Editorial showcase",
+        "description": "Campaign, a large story, accessories and newsletter.",
+        "sections": [
+          "fashion-hero",
+          "the-soft-structure",
+          "finishing-touches",
+          "newsletter"
+        ]
+      }
+    ]
+  },
+  "publishable": false
+}

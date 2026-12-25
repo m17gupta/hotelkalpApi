@@ -1,0 +1,122 @@
+{% extends "v1/themes/light/base.html" %}
+{% from "v1/macros.html" import social_links %}
+
+{% block title %}Email - {{ business.name }}{% endblock %}
+
+{% block header_icon %}fa-solid fa-envelope-circle-check{% endblock %}
+{% block header_title %}Email Template — {{ business.name }}{% endblock %}
+
+{% block body_outer_class %} body-outer--email{% endblock %}
+
+{% block extra_styles %}
+  .email-preview-note {
+    width: 100%; max-width: 640px; text-align: center;
+    font-size: 11px; color: var(--text-muted); margin-bottom: 16px;
+    padding: 10px; background: var(--bg-surface); border: 1px dashed var(--border);
+    border-radius: 6px;
+  }
+  .email-wrapper {
+    width: 100%; max-width: 640px; margin: 0 auto 40px;
+    background: var(--bg-surface); border: 1px solid var(--border);
+    overflow: hidden; border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  .email-preheader { display: none; font-size: 1px; color: transparent; line-height: 1px; max-height: 0; overflow: hidden; }
+  .email-header { background: var(--bg-elevated); border-bottom: 2px solid var(--accent); padding: 24px 32px; text-align: center; }
+  .email-header img { max-width: 200px; height: auto; filter: brightness(0.9); }
+  .email-hero {
+    padding: 48px 32px 40px; text-align: center;
+    background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .email-hero .hero-icon {
+    width: 64px; height: 64px; border-radius: 50%; background: var(--accent-glow);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 28px; color: var(--accent);
+  }
+  .email-hero h1 { font-family: var(--font-heading); font-size: 28px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; letter-spacing: -0.5px; }
+  .email-hero p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; max-width: 480px; margin: 0 auto; }
+  .email-content { padding: 36px 32px; }
+  .email-content p { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 16px; }
+  .email-content p strong { color: var(--text-primary); }
+  .email-cta { text-align: center; padding: 8px 32px 36px; }
+  .email-cta a {
+    display: inline-block; background: var(--accent); color: #ffffff;
+    font-family: var(--font-heading); font-size: 14px; font-weight: 600;
+    padding: 14px 36px; text-decoration: none; letter-spacing: 0.5px;
+    border-radius: 6px; transition: all 0.25s ease;
+  }
+  .email-cta a:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 24px var(--accent-glow); }
+  .email-divider { height: 1px; background: var(--border); margin: 0 32px; }
+  .email-features { padding: 36px 32px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .feature-item { text-align: center; }
+  .feature-item i { font-size: 24px; color: var(--accent); margin-bottom: 10px; }
+  .feature-item h4 { font-family: var(--font-heading); font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .feature-item p { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+  .email-footer { background: var(--bg-elevated); border-top: 1px solid var(--border); padding: 24px 32px; text-align: center; }
+  .email-footer p { font-size: 11px; color: var(--text-muted); line-height: 1.7; }
+  .email-footer a { color: var(--accent); text-decoration: none; }
+  .email-footer .footer-company { font-family: var(--font-heading); font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+
+  @media screen and (max-width: 600px) {
+    .email-header { padding: 20px; }
+    .email-hero { padding: 32px 20px 28px; }
+    .email-hero h1 { font-size: 22px; }
+    .email-content { padding: 24px 20px; }
+    .email-features { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; }
+    .email-cta { padding: 4px 20px 24px; }
+    .email-footer { padding: 20px; }
+  }
+  @media print { .no-print { display: none !important; } }
+{% endblock %}
+
+{% block body_inner %}
+
+<div class="email-wrapper">
+  <div class="email-preheader">{{ email.preheader }}</div>
+  <div class="email-header">
+    <img src="{{ business.logo_url }}" alt="{{ business.logo_alt }}" style="max-width: 200px;">
+  </div>
+  <div class="email-hero">
+    <div class="hero-icon"><i class="{{ email.hero_icon }}"></i></div>
+    <h1>{{ email.heading }}</h1>
+    <p>{{ email.subtitle }}</p>
+  </div>
+  <div class="email-content">
+    <p>Dear <strong>{{ email.recipient_name }}</strong>,</p>
+    {% for paragraph in email.body_paragraphs %}
+    <p>{{ paragraph | replace("{business_name}", business.name) | safe }}</p>
+    {% endfor %}
+  </div>
+  <div class="email-cta">
+    <a href="{{ email.cta_url }}">{{ email.cta_text }}</a>
+  </div>
+  <div class="email-divider"></div>
+  <div class="email-features">
+    {% for feature in email.features %}
+    <div class="feature-item">
+      <i class="{{ feature.icon }}"></i>
+      <h4>{{ feature.title }}</h4>
+      <p>{{ feature.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {{ social_links(email.social_links) }}
+  <div class="email-footer">
+    <p class="footer-company">{{ business.name }}</p>
+    <p>{{ business.address_line1 }}, {{ business.address_line2 }}</p>
+    <p>
+      <a href="mailto:{{ business.email }}">{{ business.email }}</a> &nbsp;|&nbsp;
+      <a href="tel:{{ business.phone_digits }}">{{ business.phone }}</a> &nbsp;|&nbsp;
+      <a href="https://{{ business.website }}">{{ business.website }}</a>
+    </p>
+    <p style="margin-top: 8px; font-size: 10px;">
+      {{ email.disclaimer | replace("{business_name}", business.name) | replace("{unsubscribe_url}", email.unsubscribe_url) | safe }}
+    </p>
+    <p style="margin-top: 4px; font-size: 9px; letter-spacing: 0.5px;">
+      &copy; {{ business.current_year }} {{ business.name }}. All rights reserved.
+    </p>
+  </div>
+</div>
+
+{% endblock %}

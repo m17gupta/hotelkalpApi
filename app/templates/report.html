@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>SEO Report</title></head>
+<body>
+<h1>{{ report_title }}</h1>
+<h2>{{ website }}</h2>
+<p>Prepared for: {{ prepared_for }}</p>
+<p>Generated: {{ generated_on }}</p>
+<p>Executive Summary: {{ executive_summary }}</p>
+<p>Board Verdict: {{ board_verdict }}</p>
+{% for metric in hero_metrics %}
+<p>{{ metric.label }}: {{ metric.value }}</p>
+{% endfor %}
+{% if technical_findings %}
+<h3>Findings</h3>
+<ul>
+{% for finding in technical_findings %}
+<li>[{{ finding.priority }}] {{ finding.metric }} - {{ finding.recommendation }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+</body>
+</html>

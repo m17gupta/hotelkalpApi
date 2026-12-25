@@ -1,0 +1,2 @@
+-- Application rollback: leave email_audience_members intact so membership and
+-- audit evidence remain available. Disable audience APIs and delivery gates.

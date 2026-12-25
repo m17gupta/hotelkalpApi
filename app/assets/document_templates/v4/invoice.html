@@ -1,0 +1,297 @@
+{% extends "v1/themes/light/base.html" %}
+{% from "v1/macros.html" import watermark, provider_signature %}
+
+{% block title %}Invoice — {{ business.name }}{% endblock %}
+
+{% block extra_fonts %}
+
+{% endblock %}
+
+{% block header_icon %}fa-solid fa-file-invoice-dollar{% endblock %}
+{% block header_title %}{{ business.name }} Billing{% endblock %}
+
+{% block extra_styles %}
+  .invoice-wrapper { width: 100%; max-width: 210mm; margin: 0 auto 40px; }
+  .invoice {
+    background: var(--bg-surface); border: 1px solid var(--border);
+    padding: 0 0 140px; min-height: 297mm; border-radius: 8px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .inv-header {
+    background: var(--bg-elevated); border-bottom: 2px solid var(--accent);
+    padding: 28px 40px 22px; border-radius: 8px 8px 0 0;
+    display: flex; justify-content: space-between; align-items: flex-start; position: relative;
+  }
+  .inv-header::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 120px; height: 2px; background: var(--accent); box-shadow: 0 0 12px var(--accent-glow);
+  }
+  .inv-header-left { display: flex; align-items: center; gap: 16px; }
+  .inv-logo { width: 160px; height: auto; filter: brightness(0.9); }
+  .inv-title-area .sub { font-size: 10px; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+  .inv-header-right { text-align: right; font-size: 11px; color: var(--text-secondary); line-height: 1.6; }
+  .inv-header-right .inv-badge {
+    display: inline-block; background: var(--accent); color: #ffffff;
+    padding: 4px 14px; border-radius: 4px; font-family: var(--font-heading);
+    font-size: 14px; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px;
+  }
+  .inv-body { padding: 28px 40px 0; }
+  .inv-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .inv-info-section .label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+  .inv-info-section .company-name { font-family: var(--font-heading); font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .inv-info-section p { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+  .inv-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; font-size: 12px; }
+  .inv-details-grid .dt { color: var(--text-muted); }
+  .inv-details-grid .dd { color: var(--text-primary); font-weight: 500; text-align: right; }
+  .inv-table-wrap { overflow-x: auto; margin-bottom: 24px; }
+  .inv-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .inv-table thead th {
+    background: var(--bg-elevated); color: var(--text-primary);
+    font-family: var(--font-heading); font-size: 10px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 12px 10px; border-bottom: 2px solid var(--accent); text-align: left;
+  }
+  .inv-table thead th.right { text-align: right; }
+  .inv-table thead th.center { text-align: center; }
+  .inv-table tbody td { padding: 12px 10px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+  .inv-table tbody td.right { text-align: right; }
+  .inv-table tbody td.center { text-align: center; }
+  .inv-table tbody tr:hover td { background: rgba(37,99,235,0.02); }
+  .inv-table .item-name { color: var(--text-primary); font-weight: 500; }
+  .inv-table .item-desc { display: block; font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+  .inv-totals { display: flex; justify-content: flex-end; margin-bottom: 28px; }
+  .inv-totals-box { width: 320px; padding: 16px 20px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 6px; }
+  .inv-totals-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .inv-totals-table td { padding: 6px 0; color: var(--text-secondary); }
+  .inv-totals-table td.right { text-align: right; }
+  .inv-totals-table .total-row td { color: var(--text-primary); font-weight: 700; font-size: 16px; padding-top: 12px; border-top: 2px solid var(--accent); }
+  .inv-amount-words { font-size: 12px; color: var(--text-secondary); margin-bottom: 24px; padding: 12px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 6px; }
+  .inv-amount-words strong { color: var(--accent); }
+  .inv-footer-section {
+    position: absolute; bottom: 28px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.6;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .inv-footer-notes { width: 55%; }
+  .inv-footer-notes h4 { font-family: var(--font-heading); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .inv-footer-notes ul { list-style: none; padding: 0; margin: 4px 0; }
+  .inv-footer-notes ul li { padding-left: 12px; position: relative; margin-bottom: 2px; }
+  .inv-footer-notes ul li::before { content: '\203A'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .inv-bank-info { font-size: 10px; color: var(--text-muted); margin-top: 6px; }
+  .inv-bank-info strong { color: var(--text-secondary); }
+
+  @media print {
+    .invoice-wrapper { margin: 0 !important; max-width: 100% !important; width: 100% !important; }
+    .invoice { box-shadow: none !important; border: none !important; min-height: 297mm !important; height: 297mm !important; border-radius: 0 !important; page-break-inside: avoid !important; }
+    .inv-header { background: #f8f9fc !important; border-radius: 0 !important; }
+    .inv-table thead th { background: #f1f4f9 !important; }
+    .inv-totals-box, .inv-amount-words { background: #f8f9fc !important; }
+    .inv-footer-section { bottom: 20px !important; left: 40px !important; right: 40px !important; }
+    .inv-body { padding: 20px 40px 0 !important; }
+  }
+
+  @media screen and (max-width: 768px) {
+    .inv-header { flex-direction: column; gap: 14px; padding: 20px; }
+    .inv-header-right { text-align: left; }
+    .inv-info-grid { grid-template-columns: 1fr; }
+    .inv-details-grid { grid-template-columns: 1fr 1fr; }
+    .inv-body { padding: 20px 16px 0; }
+    .inv-footer-section { flex-direction: column; gap: 16px; align-items: flex-start; left: 16px; right: 16px; }
+    .inv-footer-notes { width: 100%; }
+  }
+
+  .invoice { min-height: 0; padding-bottom: 24px; overflow: visible; animation: none; }
+  .inv-footer-section { position: static; margin: 20px 40px 0; break-inside: avoid; }
+  .inv-header-left { flex-wrap: wrap; max-width: 70%; }
+  .inv-logo { max-height: 70px; object-fit: contain; }
+  .inv-table { font-size: 11px; }
+  .inv-table td, .inv-table th { padding: 10px 6px; overflow-wrap: normal; }
+  .inv-table th { font-size: 9px; letter-spacing: 0.3px; }
+  .inv-table .right, .inv-table .center { white-space: nowrap; }
+  .inv-table td:first-child { white-space: nowrap; }
+  .inv-table tr, .inv-totals, .inv-amount-words { break-inside: avoid; }
+  .inv-table thead { display: table-header-group; }
+  @page { size: A4; margin: 10mm; }
+  @media print {
+    body { padding: 0 !important; display: block !important; background: var(--bg-surface) !important; }
+    .invoice { height: auto !important; min-height: 0 !important; page-break-inside: auto !important; overflow: visible !important; }
+    .inv-footer-section { position: static !important; }
+    .inv-body { padding: 20px 24px 0 !important; }
+    .inv-table-wrap { overflow: visible; }
+    .inv-header, .inv-table thead th, .inv-totals-box, .inv-amount-words { background: var(--bg-elevated) !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+
+/* Classic invoice adapted from the supplied hotel invoice reference. */
+.invoice { border-radius:0; border-top:6px solid var(--accent); }
+.inv-header { border-radius:0; background:var(--accent); color:#fff; padding:24px 32px; }
+.inv-header .inv-title-area, .inv-header .inv-title-area h2, .inv-header .inv-title-area .sub, .inv-header-right { color:#fff; }
+.inv-header .inv-badge { border:1px solid currentColor; border-radius:0; background:transparent; }
+.inv-logo { filter:none; max-width:140px; }
+.inv-body { padding:24px 32px 0; }
+.inv-info-grid { gap:20px; }
+.inv-table thead th { background:var(--accent); color:#fff; border-top:2px solid var(--accent); }
+.inv-table-wrap { overflow:visible; }
+.inv-totals-box { border:2px solid var(--accent); border-radius:0; }
+.inv-amount-words { border-radius:0; }
+.inv-footer-section { margin:24px 32px; }
+@media print {
+  .inv-header, .inv-table thead th { background:var(--accent)!important; color:#fff!important; }
+  .invoice { border-top:6px solid var(--accent)!important; }
+  .inv-table-wrap { overflow:visible!important; }
+}
+{% endblock %}
+
+{% block body_inner %}
+<div class="invoice-wrapper">
+  <div class="invoice">
+    {% if business.logo_url %}{{ watermark(business.logo_url, business.logo_alt) }}{% endif %}
+    <div class="inv-header">
+      <div class="inv-header-left">
+        {% if business.logo_url %}<img src="{{ business.logo_url }}" alt="{{ business.name }} logo" class="inv-logo" style="width: 150px;">{% endif %}
+        <div class="inv-title-area">
+          <div><strong>{{ business.name }}</strong><div class="sub">{{ business.address_line1 }} {{ business.address_line2 }}</div><div class="sub">{{ business.email }} · {{ business.phone }}</div></div>
+        </div>
+      </div>
+      <div class="inv-header-right">
+        <div class="inv-badge">{{ invoice.badge_text }}</div>
+        {% if business.tax_id %}<p style="margin-top: 4px;">{{ business.tax_label }}: {{ business.tax_id }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="inv-body">
+      <div class="inv-info-grid">
+        <div class="inv-info-section">
+          <div class="label">Billed To</div>
+          <div class="company-name">{{ invoice.client.name }}</div>
+          <p>
+            {{ invoice.client.address_line1 }}<br>
+            {{ invoice.client.address_line2 }}<br>
+            {% if invoice.client.state_code %}<strong>State Code:</strong> {{ invoice.client.state_code }}<br>{% endif %}
+            {% if invoice.client.tax_id|default('', true) or invoice.client.gstin|default('', true) %}<strong>{{ invoice.client.tax_label|default('GSTIN' if invoice.client.country|default('') == 'IN' or (not invoice.client.country|default('') and invoice.client.gstin|default('')) else 'Tax ID', true) }}:</strong> {{ invoice.client.tax_id|default(invoice.client.gstin|default(''), true) }}{% endif %}
+          </p>
+        </div>
+        <div class="inv-info-section">
+          <div class="label">Invoice Details</div>
+          <div class="inv-details-grid">
+            {% if invoice.billing_kind == 'hotel' %}
+            <span class="dt">Guest:</span><span class="dd">{{ invoice.stay.guest_name }}</span>
+            <span class="dt">Check in / out:</span><span class="dd">{{ invoice.stay.check_in }} / {{ invoice.stay.check_out }}</span>
+            <span class="dt">Guests / Plan:</span><span class="dd">{{ invoice.stay.guests }} / {{ invoice.stay.plan }}</span>
+            <span class="dt">Registration:</span><span class="dd">{{ invoice.stay.registration_number }}</span>
+            {% elif invoice.billing_kind == 'food' %}
+            <span class="dt">Table / Service:</span><span class="dd">{{ invoice.dining.table }} / {{ invoice.dining.service }}</span>
+            <span class="dt">Order:</span><span class="dd">{{ invoice.dining.order_number }}</span>
+            {% endif %}
+            <span class="dt">Invoice No:</span>
+            <span class="dd">{{ invoice.number }}</span>
+            <span class="dt">Invoice Date:</span>
+            <span class="dd">{{ invoice.date }}</span>
+            <span class="dt">Place of Supply:</span>
+            <span class="dd">{{ invoice.place_of_supply }}</span>
+            <span class="dt">Due Date:</span>
+            <span class="dd">{{ invoice.due_date }}</span>
+            <span class="dt">PO Reference:</span>
+            <span class="dd">{{ invoice.po_reference }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="inv-table-wrap">
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              {% if invoice.billing_kind == 'hotel' %}<th>Date range</th><th>Room / Occupancy</th>{% endif %}
+              <th>{{ 'Food item' if invoice.billing_kind == 'food' else 'Description' }}</th>
+              {% if invoice.billing_kind == 'hotel' %}<th>Nights</th>{% endif %}
+              {% if invoice.billing_kind == 'food' %}<th>{{ business.item_code_label|default('HSN/SAC' if business.registration_country|default('') == 'IN' or (not business.registration_country|default('') and business.gstin|default('')) else 'Item code', true) }}</th>{% endif %}
+              <th class="center">{{ 'Rooms' if invoice.billing_kind == 'hotel' else 'Qty' }}</th>
+              <th class="right">{{ 'Rate / night' if invoice.billing_kind == 'hotel' else 'Rate' }}</th>
+              <th class="right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in invoice["items"] %}
+            <tr>
+              <td class="center">{{ "%02d" % item.sno }}</td>
+              {% if invoice.billing_kind == 'hotel' %}<td>{{ item.date_range }}</td><td>{{ item.room }}<span class="item-desc">{{ item.occupancy }}</span></td>{% endif %}
+              <td>
+                <span class="item-name">{{ item.name }}</span>
+                <span class="item-desc">{{ item.description }}</span>
+              </td>
+              {% if invoice.billing_kind == 'hotel' %}<td class="center">{{ item.nights }}</td>{% endif %}
+              {% if invoice.billing_kind == 'food' %}<td>{{ item.hsn }}</td>{% endif %}
+              <td class="center">{{ item.qty }}</td>
+              <td class="right">{{ format_currency(item.rate) }}</td>
+              <td class="right" style="color: var(--text-primary); font-weight: 600;">{{ format_currency(item.amount) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="inv-totals">
+        <div class="inv-totals-box">
+          <table class="inv-totals-table">
+            <tr>
+              <td>Total Taxable Value</td>
+              <td class="right">{{ format_currency(invoice.totals.taxable_value) }}</td>
+            </tr>
+            {% if invoice.tax.cgst_amount > 0 %}
+            <tr>
+              <td>CGST @ {{ invoice.tax.cgst_rate }}%</td>
+              <td class="right">{{ format_currency(invoice.tax.cgst_amount) }}</td>
+            </tr>
+            {% endif %}
+            {% if invoice.tax.sgst_amount > 0 %}
+            <tr>
+              <td>SGST @ {{ invoice.tax.sgst_rate }}%</td>
+              <td class="right">{{ format_currency(invoice.tax.sgst_amount) }}</td>
+            </tr>
+            {% endif %}
+            {% if invoice.tax.igst_amount > 0 %}
+            <tr>
+              <td>IGST @ {{ invoice.tax.igst_rate }}%</td>
+              <td class="right" style="color: var(--accent);">{{ format_currency(invoice.tax.igst_amount) }}</td>
+            </tr>
+            {% endif %}
+            {% for rule in invoice.tax.custom_totals %}<tr><td>{{ rule.label }} @ {{ rule.rate }}%</td><td class="right">{{ format_currency(rule.amount) }}</td></tr>{% endfor %}
+            <tr class="total-row">
+              <td style="font-weight: 700; font-size: 16px;">Total Payable</td>
+              <td class="right" style="color: var(--accent); font-weight: 700; font-size: 16px;">{{ format_currency(invoice.totals.total_payable) }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      {% if invoice.totals.amount_in_words %}<div class="inv-amount-words">
+        <strong>Amount in Words:</strong> {{ invoice.totals.amount_in_words }}
+      </div>{% endif %}
+      {% if invoice.show_bank_details %}
+      <div class="inv-bank-info">
+        <strong>Bank Details:</strong>
+        Account: {{ business.bank.account_number }} &nbsp;|&nbsp;
+        Bank: {{ business.bank.bank_name }} &nbsp;|&nbsp;
+        IFSC: {{ business.bank.ifsc }} &nbsp;|&nbsp;
+        Branch: {{ business.bank.branch }}
+      </div>
+      {% endif %}
+    </div>
+    <div class="inv-footer-section">
+      <div class="inv-footer-notes">
+        <h4>Terms &amp; Conditions</h4>
+        <ul>
+          {% for term in invoice.terms %}
+          <li>{{ term }}</li>
+          {% endfor %}
+        </ul>
+        <p style="margin-top: 6px; font-size: 10px; color: var(--text-muted);">
+          {{ business.name }}{% if business.tax_id %} &nbsp;|&nbsp; {{ business.tax_label }}: {{ business.tax_id }}{% endif %}
+        </p>
+      </div>
+      {{ provider_signature(business.name) }}
+    </div>
+  </div>
+</div>
+{% endblock %}

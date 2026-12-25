@@ -1,0 +1,143 @@
+{% extends "v1/themes/dark/base.html" %}
+
+{% block title %}Email Signature — {{ business.name }}{% endblock %}
+
+{% block header_icon %}fa-regular fa-envelope{% endblock %}
+{% block header_title %}Email Signature — {{ business.name }}{% endblock %}
+
+{% block body_outer_class %} body-outer--signature{% endblock %}
+
+{% block extra_styles %}
+  .sig-instructions {
+    max-width: 640px; margin: 0 auto 24px; padding: 20px 24px;
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
+    font-size: 13px; color: #334155; line-height: 1.6;
+  }
+  .sig-instructions h3 { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+  .sig-instructions ol { padding-left: 20px; }
+  .sig-instructions li { margin-bottom: 6px; }
+  .sig-instructions code { background: #f1f5f9; padding: 2px 8px; font-size: 12px; border-radius: 4px; }
+  .sig-instructions .btn-copy {
+    display: inline-block; margin-top: 10px;
+    background: var(--accent); color: #fff; border: none;
+    padding: 8px 20px; font-size: 12px; font-weight: 600;
+    cursor: pointer; border-radius: 6px;
+  }
+  .sig-instructions .btn-copy:hover { background: var(--accent-hover); }
+  .preview-label {
+    max-width: 640px; width: 100%; text-align: center;
+    font-size: 11px; color: #94a3b8; margin-bottom: 12px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .sig-container {
+    max-width: 640px; width: 100%;
+    background: #ffffff; border: 1px solid #e2e8f0;
+    padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  #codified-sig {
+    width: 100%; max-width: 600px; margin: 0 auto;
+    border-collapse: collapse; font-family: 'Inter', Arial, Helvetica, sans-serif;
+  }
+  #codified-sig .sig-main-td { padding: 0; vertical-align: top; }
+  #codified-sig .sig-table-inner { width: 100%; border-collapse: collapse; }
+  #codified-sig .sig-logo-cell { width: 90px; padding: 0 16px 0 0; vertical-align: middle; }
+  #codified-sig .sig-logo-cell img { display: block; width: 90px; height: auto; }
+  #codified-sig .sig-divider-cell { width: 1px; padding: 0; vertical-align: middle; }
+  #codified-sig .sig-divider { width: 1px; height: 70px; background: #d1d5db; }
+  #codified-sig .sig-info-cell { padding: 0 0 0 18px; vertical-align: middle; }
+  #codified-sig .sig-name { font-size: 15px; font-weight: 700; color: #04162B; line-height: 1.3; margin: 0; }
+  #codified-sig .sig-title { font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.5px; margin: 2px 0 4px; }
+  #codified-sig .sig-company { font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 6px; letter-spacing: 0.3px; }
+  #codified-sig .sig-contact { font-size: 11px; color: #64748b; line-height: 1.5; margin: 0; }
+  #codified-sig .sig-contact a { color: var(--accent); text-decoration: none; }
+  #codified-sig .sig-contact .sep { color: #cbd5e1; margin: 0 5px; }
+  #codified-sig .sig-social { margin-top: 6px; }
+  #codified-sig .sig-social a {
+    display: inline-block; width: 22px; height: 22px; line-height: 22px;
+    text-align: center; font-size: 11px; color: #94a3b8;
+    margin-right: 6px; border: 1px solid #e2e8f0; text-decoration: none;
+  }
+  #codified-sig .sig-social a:hover { color: var(--accent); border-color: var(--accent); }
+  #codified-sig .sig-tagline {
+    font-size: 9px; color: #94a3b8; letter-spacing: 1px;
+    text-transform: uppercase; margin-top: 8px;
+    padding-top: 6px; border-top: 1px solid #f1f5f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    .sig-container { background: var(--bg-surface); border-color: var(--border); }
+    #codified-sig .sig-name { color: var(--text-primary); }
+    #codified-sig .sig-title { color: var(--accent); }
+    #codified-sig .sig-company { color: var(--text-secondary); }
+    #codified-sig .sig-contact { color: var(--text-secondary); }
+    #codified-sig .sig-contact .sep { color: #334155; }
+    #codified-sig .sig-divider { background: #334155; }
+    #codified-sig .sig-tagline { color: var(--text-muted); border-top-color: var(--border); }
+    #codified-sig .sig-social a { color: var(--text-muted); border-color: var(--border); }
+    #codified-sig .sig-social a:hover { color: var(--accent); border-color: var(--accent); }
+  }
+  @media screen and (max-width: 520px) {
+    #codified-sig .sig-logo-cell { width: 60px; padding-right: 10px; }
+    #codified-sig .sig-logo-cell img { width: 60px; }
+    #codified-sig .sig-info-cell { padding-left: 10px; }
+    #codified-sig .sig-divider { height: 50px; }
+  }
+{% endblock %}
+
+
+
+{% block body_inner %}
+
+
+<div class="preview-label">— Email Signature Preview —</div>
+
+<div class="sig-container">
+  <table id="codified-sig" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td class="sig-main-td">
+        <table class="sig-table-inner" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td class="sig-logo-cell" valign="middle">
+              <img src="{{ business.logo_url }}" alt="{{ business.logo_alt }}" width="90" style="display: block; width: 90px; max-width: 90px; height: auto; border: 0;">
+            </td>
+            <td class="sig-divider-cell" valign="middle">
+              <div class="sig-divider"></div>
+            </td>
+            <td class="sig-info-cell" valign="middle">
+              <p class="sig-name">{{ signature.person.name }}</p>
+              <p class="sig-title">{{ signature.person.title }}</p>
+              <p class="sig-company">{{ business.name }}</p>
+              <p class="sig-contact">
+                <i class="fa-regular fa-envelope" style="margin-right: 3px;"></i>
+                <a href="mailto:{{ business.email }}">{{ business.email }}</a>
+                <span class="sep">|</span>
+                <i class="fa-regular fa-phone" style="margin-right: 2px;"></i>
+                <a href="tel:{{ business.phone_digits }}">{{ business.phone }}</a>
+              </p>
+              <p class="sig-contact">
+                <i class="fa-regular fa-globe" style="margin-right: 3px;"></i>
+                <a href="https://{{ business.website }}">{{ business.website }}</a>
+                <span class="sep">|</span>
+                {{ business.address_line1 }}, {{ business.state }}
+              </p>
+              {% if signature.social_links %}
+              <div class="sig-social">
+                {% for link in signature.social_links %}
+                <a href="{{ link.url }}">{{ link.label }}</a>
+                {% endfor %}
+              </div>
+              {% endif %}
+              {% if signature.show_tagline %}
+              <p class="sig-tagline">{{ business.tagline }}</p>
+              {% endif %}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+
+{% endblock %}
