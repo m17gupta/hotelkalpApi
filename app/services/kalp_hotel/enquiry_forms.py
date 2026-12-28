@@ -1,10 +1,8 @@
 """Stable public enquiry links bound to the server-owned Hotel business."""
 from contextlib import asynccontextmanager
 from datetime import datetime, UTC
-from hashlib import sha256
 from urllib.parse import quote
 from fastapi import HTTPException
-from pymongo import ReturnDocument
 from app.core.config import get_settings
 from app.db.mongo import get_runtime_motor_database
 from app.repositories.platform import get_tenant_by_slug
@@ -85,13 +83,5 @@ async def options(name,business_name):
         'roomTypes':[{'id':str(row.id),'name':row.name} for row in types if not row.is_test and not row.sample_data]}
 
 async def rate_limit(name,identity,address):
-    from datetime import timedelta
-    # Bounded fixed-window counters are re-used each day; no per-request logs or
-    # customer details are stored. The socket peer is used, not untrusted XFF.
-    now=datetime.now(UTC);minute=int(now.timestamp())//60
-    bucket=sha256(f'{identity}:{address}:{minute%1440}'.encode()).hexdigest()
-    coll=database(name)['hotel_enquiry_limits']
-    await coll.update_one({'_id':bucket},{'$setOnInsert':{'minute':minute,'count':0}},upsert=True)
-    await coll.update_one({'_id':bucket,'minute':{'$ne':minute}},{'$set':{'minute':minute,'count':0}})
-    row=await coll.find_one_and_update({'_id':bucket},{'$inc':{'count':1},'$set':{'expiresAt':now+timedelta(days=2)}},return_document=ReturnDocument.AFTER)
-    if row['count']>20:raise HTTPException(429,'Please wait a minute before sending another enquiry.')
+    from app.services.public_form_limits import rate_limit as check
+    await check(name, identity, address, collection="hotel_enquiry_limits")

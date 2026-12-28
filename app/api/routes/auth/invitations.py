@@ -56,7 +56,7 @@ def assignable_roles(session: SessionContext = Depends(get_current_session), db:
 
 
 @router.get("/workspace-access")
-def workspace_access(request: Request, session: SessionContext = Depends(get_current_session), db: Session = Depends(get_db_session)):
+async def workspace_access(request: Request, session: SessionContext = Depends(get_current_session), db: Session = Depends(get_db_session)):
     from app.db.models import TenantModel
     from app.services.invitation_management import managed_tenant
     tenant = db.get(TenantModel, session.tenant_id)
@@ -70,6 +70,15 @@ def workspace_access(request: Request, session: SessionContext = Depends(get_cur
     from app.services.mobile_verticals import mobile_vertical_profile
     from app.services.business_allocations import read as read_allocation
     allocation = read_allocation(db, str(tenant.id))
+    if allocation['modules'].get('events.workspace'):
+        from app.services.business_allocations import SHARED, event_catalog_access
+        active, choices = event_catalog_access(db)
+        if 'hotel' in allocation['assignedPacks']:
+            from app.services.kalp_hotel.business_features import snapshot
+            active = active and bool(session.tenant_db_name) and (await snapshot(session.tenant_db_name))['flags']['events']
+        allocation['modules']['events.workspace'] = active
+        for key in SHARED['events.workspace']:
+            allocation['features'][key] = active and key in choices and allocation['features'].get(key) is True
     return {"tenantId": tenant.id, "slug": tenant.slug, "name": tenant.display_name,
             "vertical": tenant.vertical_packs, "businessType": tenant.business_type,
             "verticalProfile": mobile_vertical_profile(tenant.vertical_packs, session.permissions or []),

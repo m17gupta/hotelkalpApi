@@ -6,7 +6,14 @@ from app.core.config import get_settings
 from app.core.permissions import PLATFORM_AUTHORITY_ROLES
 from app.db.mongo import get_runtime_motor_database
 
+FINANCIAL = {
+    'finance': ('Finance', 'Collective register'),
+    'expenses': ('Expenses', 'Manual expenses and receipts'),
+    'accounting': ('Accounting', 'Ledger workspace'),
+}
 CATALOG = (
+    *((key, *item) for key, item in FINANCIAL.items()),
+    ('events', 'Events', 'Event planning, schedules, menus and passes.'),
     ('bulkBooking', 'Bulk booking', 'Select and reserve multiple rooms together.'),
     ('floors', 'Floors', 'Floor labels and filters for rooms.'),
     ('mealPlans', 'Meal plans', 'Room meal packages for hotel quotes and stays.'),
@@ -34,7 +41,7 @@ def require_manager(session):
 
 async def snapshot(name, stored=None):
     if stored is None: stored = await collection(name).find_one({'_id': 'hotel'}) or {}
-    flags = {key: (stored.get('flags') or {}).get(key, True) is True for key in KEYS}
+    flags = {key: (stored.get('flags') or {}).get(key, key not in FINANCIAL) is True for key in KEYS}
     flags['mealPlans'] = meal_switch(stored)
     if 'floors' not in (stored.get('flags') or {}):
         from app.services.kalp_hotel.hotel_settings import get_first
@@ -81,6 +88,7 @@ async def enabled(name, feature):
     if feature == 'mealPlans':
         # A stale plan must never enter a new quote, including across workers.
         return meal_switch(await collection(name).find_one({'_id': 'hotel'}, {'flags': 1}) or {})
+    if feature == 'events': return (await snapshot(name))['flags'][feature]
     if feature == 'floors': return (await snapshot(name))['flags'][feature]
     if feature == 'cms':
         # Legacy Nearby Places access must follow revocation across workers.

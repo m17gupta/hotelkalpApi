@@ -12,19 +12,103 @@ class FeatureUpdate(BaseModel):
     revision: int = Field(ge=0)
 
 
+async def event_policy():
+    from app.services.business_allocations import event_catalog_access
+    from app.db.session import get_session_factory
+    from app.core.config import get_settings
+    from starlette.concurrency import run_in_threadpool
+
+    def catalogue():
+        with get_session_factory(get_settings().database_url)() as control:
+            return event_catalog_access(control)
+
+    return await run_in_threadpool(catalogue)
+
+
+async def financial_controls(result, session):
+    from app.db.session import get_session_factory
+    from app.core.config import get_settings
+    from app.services.business_allocations import FINANCE_APPS, read, require_module, require_feature
+    from app.db.models import BusinessAllocationModel
+    from starlette.concurrency import run_in_threadpool
+
+    def assigned():
+        with get_session_factory(get_settings().database_url)() as db:
+            row = db.get(BusinessAllocationModel, session.tenant_id)
+            if not row or not any((row.modules_json or {}).get(name+'.workspace') for name in FINANCE_APPS):
+                return {'modules': {}, 'features': {}}
+            result_scope = read(db, session.tenant_id)
+            for name, features in FINANCE_APPS.items():
+                module = name + '.workspace'
+                try:
+                    require_module(db, session.tenant_id, module)
+                except PermissionError:
+                    result_scope['modules'][module] = False
+                for feature in features:
+                    try:
+                        require_feature(db, session.tenant_id, feature)
+                    except PermissionError:
+                        result_scope['features'][feature] = False
+            return result_scope
+
+    if not getattr(session, 'tenant_id', None):
+        result['flags'].update(dict.fromkeys(FINANCE_APPS, False))
+        result['financialLocks'] = list(FINANCE_APPS)
+        return result
+    from sqlalchemy.exc import SQLAlchemyError
+    try:
+        allocation = await run_in_threadpool(assigned)
+    except (SQLAlchemyError, LookupError, TimeoutError, ConnectionError):
+        result['flags'].update(dict.fromkeys(FINANCE_APPS, False))
+        result['financialLocks'] = list(FINANCE_APPS)
+        result['financialUnavailable'] = True
+        return result
+    result['financialLocks'] = []
+    result['financialFeatures'] = []
+    for key, features in FINANCE_APPS.items():
+        if not allocation['modules'].get(key + '.workspace'):
+            result['flags'][key] = False
+            result['financialLocks'].append(key)
+        elif not any(allocation['features'].get(f) for f in features):
+            result['flags'][key] = False
+            result['financialLocks'].append(key)
+        elif result['flags'][key]:
+            result['financialFeatures'].extend(f for f in features if allocation['features'].get(f))
+    return result
+
+
 @router.get('')
 async def runtime(response: Response, session=Depends(get_current_session)):
     response.headers['Cache-Control'] = 'private, no-store'
     result = await service.snapshot(session.tenant_db_name)
-    return {**result, 'items': [{'key': key, 'title': title, 'description': description} for key, title, description in service.CATALOG]}
+    # Isolate optional catalogue failures from unrelated hotel operations.
+    from sqlalchemy.exc import SQLAlchemyError
+    from pymongo.errors import PyMongoError
+    try:
+        active, choices = await event_policy()
+    except (SQLAlchemyError, PyMongoError, TimeoutError, ConnectionError):
+        active, choices = False, set()
+        result['eventsUnavailable'] = True
+    result['flags']['events'] = active and result['flags']['events']
+    result['eventFeatures'] = sorted(choices) if result['flags']['events'] else []
+    result['eventsLocked'] = not active
+    return {**await financial_controls(result, session), 'items': [{'key': key, 'title': title, 'description': description} for key, title, description in service.CATALOG]}
 
 
 @router.put('/{feature}')
 async def update(feature: str, payload: FeatureUpdate, response: Response, session=Depends(get_current_session)):
     service.require_manager(session)
+    if feature in service.FINANCIAL and payload.enabled:
+        state = await financial_controls(await service.snapshot(session.tenant_db_name), session)
+        if feature in state['financialLocks']:
+            from fastapi import HTTPException
+            raise HTTPException(403, "Assign this app to the business first.")
+    if feature == 'events' and payload.enabled and not (await event_policy())[0]:
+        from fastapi import HTTPException
+        raise HTTPException(403, "Ask the platform administrator to activate Events in the catalog.")
     result = await service.save(session.tenant_db_name, feature, payload.enabled, payload.revision, session.user_id)
     response.headers['Cache-Control'] = 'private, no-store'
-    return {**result, 'items': [{'key': key, 'title': title, 'description': description} for key, title, description in service.CATALOG]}
+    return {**await financial_controls(result, session), 'items': [{'key': key, 'title': title, 'description': description} for key, title, description in service.CATALOG]}
 
 
 async def guard(request: Request, session=Depends(get_current_session)):

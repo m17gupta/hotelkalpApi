@@ -289,3 +289,10 @@ def auto_create_tables() -> list:
 
 def registry_payload() -> list[dict[str, object]]:
     return [item.serialize() for item in TABLE_GOVERNANCE]
+
+from app.db import event_models as _event_models  # noqa: F401
+for _name in ('business_event_preferences', 'business_events', 'business_event_sessions', 'business_event_sections', 'business_event_passes'):
+    TABLE_GOVERNANCE += (_table(_name, 'events', 'feature_required', 'dynamic',
+        'Business-owned event setup, schedule, sections and pass definitions.',
+        'The business has not configured events.',
+        'Preserve event records when disabling Events.', auto_create=False),)

@@ -38,6 +38,8 @@ PERMISSION_REGISTRY: dict[str, str] = {
     "finance.accounts.manage": "Create/edit bank accounts, access private account details and manage patterns within the assigned Ledger scope.",
     "finance.setup.manage": "Initialize/configure the assigned Business financial profile, country and tax registrations; inspect Ledger diagnostics.",
     "finance.module.manage": "Inspect Ledger installation and service readiness without granting private financial access.",
+    "finance.register.read": "Read the tenant-scoped Finance register and connected source projections.",
+    "finance.register.manage": "Create tenant-scoped manual Finance records and manage source connections.",
     "companion.policy.manage": "Manage inherited Agent restrictions within an authorized scope.",
     "developer_kits.read": "List and download governed Developer Kit releases for an authorized Business.",
     "platform.agencies.manage": "Create and inspect agencies in the control plane.",
@@ -139,7 +141,9 @@ PERMISSION_REGISTRY: dict[str, str] = {
     "commerce.compatibility.read": "Run read-only tenant-scoped Commerce compatibility diagnostics.",
     "commerce.reconciliation.request": "Request governed Operations review of an exact tenant-scoped Commerce reconciliation plan.",
     "commerce.settings.manage": "Manage tenant storefront capability activation and release intent.",
+    "business.events.read": "Read business events.",
     "business.crm.read": "Read tenant-scoped Business CRM contacts and pipeline state.",
+    "business.events.manage": "Manage business events.",
     "business.crm.manage": "Create and update tenant-scoped Business CRM contacts.",
     "business.crm.import": "Bulk import tenant-scoped CRM contacts when the business plan includes it.",
     "travel.packages.read": "Read travel packages and departures.",
@@ -170,6 +174,17 @@ PERMISSION_REGISTRY: dict[str, str] = {
     "rental.finance.read": "Read Rental deposits, assessed charges and settlement state.",
     "rental.finance.manage": "Manage Rental deposits, assessed charges and settlements.",
     "rental.analytics.read": "Read tenant-scoped Rental operational summaries.",
+    "laundry.catalog.read": "Read Laundry service items and rates.",
+    "laundry.catalog.manage": "Manage Laundry service items and rates.",
+    "laundry.orders.read": "Read Laundry orders and receipts.",
+    "laundry.orders.manage": "Create and transition Laundry orders.",
+    "laundry.processing.read": "Read Laundry batches and quality checks.",
+    "laundry.processing.manage": "Manage Laundry batches, quality checks and rewash.",
+    "laundry.delivery.read": "Read Laundry pickup and delivery jobs.",
+    "laundry.delivery.manage": "Manage Laundry pickup and delivery jobs.",
+    "laundry.contracts.read": "Read Laundry bulk contracts and monthly bills.",
+    "laundry.contracts.manage": "Manage Laundry bulk contracts and monthly bills.",
+    "laundry.settings.manage": "Configure Laundry business features and defaults.",
     "clinic.appointments.read": "Read Clinic/Hospital appointments and OPD queue.",
     "clinic.appointments.manage": "Create and transition Clinic/Hospital appointments and queue tokens.",
     "clinic.patients.read": "Read patient profiles, vitals and longitudinal clinical history.",
@@ -298,7 +313,9 @@ ROLE_GRANTS: dict[str, set[str]] = {
         "commerce.compatibility.read",
         "commerce.reconciliation.request",
         "commerce.settings.manage",
+        "business.events.read",
         "business.crm.read",
+        "business.events.manage",
         "business.crm.manage",
         "business.crm.import",
         "travel.packages.read",
@@ -370,7 +387,9 @@ ROLE_GRANTS: dict[str, set[str]] = {
         "commerce.fulfillment.read",
         "commerce.fulfillment.manage",
         "commerce.evidence.read",
+        "business.events.read",
         "business.crm.read",
+        "business.events.manage",
         "business.crm.manage",
         "business.crm.import",
         "travel.packages.read",
@@ -480,6 +499,7 @@ ROLE_GRANTS: dict[str, set[str]] = {
         "commerce.customers.read",
         "commerce.customers.manage",
         "commerce.settings.manage",
+        "business.events.read",
         "business.crm.read",
         "ai.prompt_templates.read",
         "ai.prompts.read",
@@ -558,6 +578,17 @@ _rental_staff_permissions = {
 }
 for _role in ("staff", "tenant_staff", "agency_staff"):
     ROLE_GRANTS.setdefault(_role, set()).update(_rental_staff_permissions)
+
+PERMISSION_REGISTRY.update({"qr.read":"View business QR codes.", "qr.manage":"Create and publish business QR pages.", "qr.analytics.read":"View QR request counts."})
+for _role in ("tenant_admin", "business_admin"):
+    ROLE_GRANTS.setdefault(_role, set()).update({"qr.read", "qr.manage", "qr.analytics.read"})
+
+_laundry_permissions = {name for name in PERMISSION_REGISTRY if name.startswith("laundry.")}
+for _role in ("tenant_admin", "business_admin", "platform_admin", "platform_owner", "super_admin"):
+    ROLE_GRANTS.setdefault(_role, set()).update(_laundry_permissions)
+_laundry_staff_permissions = {name for name in _laundry_permissions if name.endswith(".read") or name in {"laundry.orders.manage", "laundry.processing.manage", "laundry.delivery.manage"}}
+for _role in ("staff", "tenant_staff", "agency_staff"):
+    ROLE_GRANTS.setdefault(_role, set()).update(_laundry_staff_permissions)
 
 _clinic_permissions = {name for name in PERMISSION_REGISTRY if name.startswith("clinic.")}
 for _role in ("tenant_admin", "business_admin", "clinic_admin", "platform_admin", "platform_owner", "super_admin"):

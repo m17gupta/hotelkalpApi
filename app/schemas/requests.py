@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Any, Literal
 
-from pydantic import AliasChoices, BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 
 class RegisterRequest(BaseModel):
     email: str
@@ -75,7 +75,15 @@ class LocalizationModel(BaseModel):
 
 
 class CreateTenantRequest(BaseModel):
-    agency_slug: str = Field(min_length=3, max_length=120)
+    agency_slug: str = Field(default="kalpzero-agency", min_length=3, max_length=120)
+
+    @field_validator("agency_slug", mode="before")
+    @classmethod
+    def default_creation_agency(cls, value):
+        if value is None or isinstance(value, str) and not value.strip():
+            return "kalpzero-agency"
+        return value
+
     slug: str = Field(min_length=3, max_length=120)
     display_name: str = Field(min_length=2, max_length=255)
     infra_mode: str = Field(pattern="^(shared|dedicated)$")

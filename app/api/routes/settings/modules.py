@@ -12,6 +12,7 @@ from app.repositories import platform as platform_repository
 from app.schemas.business_allocations import BusinessAllocationWrite
 from app.services import business_allocations as service
 from app.services.module_reconciliation import propose, registry_revision
+from app.api.routes.catalog_verticals_modules import get_inactive_catalog_keys
 
 
 router = APIRouter()
@@ -97,9 +98,26 @@ def read_tenant_modules(
 
     response.headers["Cache-Control"] = "private, no-store"
     allocation = service.read(db, str(tenant.id))
-    cat = service.catalog()
+    inactive_catalog = get_inactive_catalog_keys(db)
+    cat = service.catalog_from_db(db)
     primary_vertical = _resolve_vertical_key(allocation.get("primaryVertical") or tenant.business_type)
     vertical_modules, shared_modules = _build_module_groups(primary_vertical, cat, allocation.get("assignedPacks"))
+
+    def _filter_catalog_active(items: list[dict]) -> list[dict]:
+        return [
+            {
+                **item,
+                "features": [
+                    feat for feat in (item.get("features") or [])
+                    if str(feat.get("key") or "").lower() not in inactive_catalog["features"]
+                ],
+            }
+            for item in items
+            if item.get("key") not in inactive_catalog["modules"]
+        ]
+
+    vertical_modules = _filter_catalog_active(vertical_modules)
+    shared_modules = _filter_catalog_active(shared_modules)
     return {
         "data": {
             **allocation,
@@ -133,7 +151,15 @@ def save_tenant_modules(
 
     response.headers["Cache-Control"] = "private, no-store"
     current = service.read(db, str(tenant.id))
-    cat = service.catalog()
+    inactive_catalog = get_inactive_catalog_keys(db)
+    # Enforce catalog-level inactive modules/features on the server.
+    for mod_key, enabled in (payload.modules or {}).items():
+        if enabled and mod_key in inactive_catalog["modules"]:
+            raise HTTPException(status_code=422, detail=f"Module '{mod_key}' is inactive in the platform catalog.")
+    for feat_key, enabled in (payload.features or {}).items():
+        if enabled and feat_key.lower() in inactive_catalog["features"]:
+            raise HTTPException(status_code=422, detail=f"Feature '{feat_key}' is inactive in the platform catalog.")
+    cat = service.catalog_from_db(db)
     if payload.expectedRegistryRevision is not None:
         if payload.expectedRegistryRevision != registry_revision(cat):
             raise HTTPException(status_code=409, detail="The module catalogue changed. Reload and review the new choices.")
@@ -207,7 +233,7 @@ def save_tenant_modules(
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    cat = service.catalog()
+    cat = service.catalog_from_db(db)
     vertical_modules, shared_modules = _build_module_groups(primary_vertical, cat, updated.get("assignedPacks"))
     return {
         "data": {

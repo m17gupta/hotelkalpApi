@@ -1,5 +1,5 @@
 from datetime import UTC, datetime, timedelta
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status, Header
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response, status, Header
 from sqlalchemy.orm import Session
 from app.core.config import Settings, get_settings
 from app.core.security import SessionContext, create_access_token, get_current_session
@@ -16,11 +16,38 @@ from sqlalchemy import func, select
 router = APIRouter(tags=["auth - Login"])
 
 
+def _promote_customer_login_metadata(mongo_db_name: str, user_email: str, settings: Settings) -> None:
+    """Record first/last login timestamps in tenant MongoDB without blocking the login response."""
+    try:
+        import re
+        from app.db.mongo import get_runtime_mongo_database
+
+        mongo_db = get_runtime_mongo_database(settings, database_name=mongo_db_name)
+        now_iso = datetime.now(tz=UTC).isoformat()
+        email_pattern = {"$regex": f"^{re.escape(user_email.strip())}$", "$options": "i"}
+        for coll_name in ("customers", "hotel_customers", "guests", "crm_contacts"):
+            try:
+                coll = mongo_db[coll_name]
+                coll.update_many(
+                    {"email": email_pattern, "firstLoginAt": {"$in": [None, ""]}},
+                    {"$set": {"firstLoginAt": now_iso, "hasLoggedIn": True}},
+                )
+                coll.update_many(
+                    {"email": email_pattern},
+                    {"$set": {"lastLoginAt": now_iso, "hasLoggedIn": True}},
+                )
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+
 @router.post("/login", response_model=LoginResponse, summary="Authenticate and issue a session")
 def login(
     response: Response,
     payload: LoginRequest,
     request: Request,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db_session),
     settings: Settings = Depends(get_settings),
     x_tenant_db: str | None = Header(None, alias="x-tenant-db"),
@@ -150,27 +177,17 @@ def login(
     # Promote guest -> customer on first successful login (no SQL migration needed)
     if role in ("customer", "guest") and tenant_id and user.email:
         try:
-            import re
             from app.db.models import TenantModel
-            from app.db.mongo import get_runtime_mongo_database
+
             tenant_row = db.get(TenantModel, tenant_id)
-            if tenant_row and getattr(tenant_row, "mongo_db_name", None):
-                mongo_db = get_runtime_mongo_database(settings, database_name=tenant_row.mongo_db_name)
-                now_iso = datetime.now(tz=UTC).isoformat()
-                email_pattern = {"$regex": f"^{re.escape(user.email.strip())}$", "$options": "i"}
-                for coll_name in ("customers", "hotel_customers", "guests", "crm_contacts"):
-                    try:
-                        coll = mongo_db[coll_name]
-                        coll.update_many(
-                            {"email": email_pattern, "firstLoginAt": {"$in": [None, ""]}},
-                            {"$set": {"firstLoginAt": now_iso, "hasLoggedIn": True}},
-                        )
-                        coll.update_many(
-                            {"email": email_pattern},
-                            {"$set": {"lastLoginAt": now_iso, "hasLoggedIn": True}},
-                        )
-                    except Exception:
-                        pass
+            mongo_db_name = getattr(tenant_row, "mongo_db_name", None) if tenant_row else None
+            if mongo_db_name:
+                background_tasks.add_task(
+                    _promote_customer_login_metadata,
+                    mongo_db_name,
+                    user.email,
+                    settings,
+                )
         except Exception:
             pass
 

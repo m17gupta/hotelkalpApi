@@ -13,7 +13,7 @@ from app.services.kalp_hotel.reservation_groups import fingerprint
 from app.services.kalp_hotel.inventory_lock import inventory_lock
 from app.services.billing_defaults import read_settings, resolve_invoice, apply_billing_defaults, resolved_billing_profile
 from app.services.document_templates import prepare_document_data, compile_document
-from app.services.hotel_invoice_numbering import next_number
+from app.services.revenue_streams import reserve, stream_for
 from app.services.kalp_hotel.transaction_support import require_transactions
 
 
@@ -206,15 +206,14 @@ async def issue(db_name,identity,source_hash,actor):
         # Validate full collection before reserving any final invoice number.
         from app.services.kalp_hotel.source_advances import allocations
         receipts=await allocations(db_name,existing|{'number':''})
-        settings=await read_settings(db);year=str(datetime.now(UTC).year)
-        legacy=await db['hotel_invoice_counters'].find_one({'_id':year}) or {}
-        setup=settings.get('hotelNumbering') or {'fiscalYear':year,'gst':{'prefix':'HT-GST','lastIssued':0},'regular':{'prefix':'HT','lastIssued':legacy.get('value',0)}}
+        billing = await db['document_settings'].find_one({'_id': 'billing'}) or {}
+        stream = stream_for(existing)
         is_gst=existing['data']['invoice']['tax']['enabled'] and existing['data']['invoice']['tax'].get('scheme','gst')=='gst'
-        number=await next_number(db,setup,'gst' if is_gst else 'regular',identity)
+        number = await reserve(db, billing, stream, 'gst' if is_gst else 'regular', identity)
         data=deepcopy(existing['data']);data['invoice'].update(number=number,date=datetime.now(UTC).date().isoformat(),badge_text='GST INVOICE' if is_gst else 'INVOICE')
         if receipts:
             data['invoice']['payment']={'view':'snapshot','asOf':datetime.now(UTC).isoformat(),'status':'paid','currency':data['currency']['code'],'totalMinor':sum(r['amountMinor'] for r in receipts),'paidMinor':sum(r['amountMinor'] for r in receipts),'balanceMinor':0,'basis':'Confirmed receipts allocated at issuance; later settlement changes do not rewrite this document.'}
-        issued=existing|{'status':'issued','number':number,'data':data,'html':compile_document(existing['templateHtml'],data),'issuedAt':datetime.now(UTC).isoformat(),'issuedBy':actor}
+        issued=existing|{'invoiceStream':stream,'status':'issued','number':number,'data':data,'html':compile_document(existing['templateHtml'],data),'issuedAt':datetime.now(UTC).isoformat(),'issuedBy':actor}
         for receipt in receipts: receipt['invoiceNumber']=number
         try:
             async with await db.client.start_session() as session:

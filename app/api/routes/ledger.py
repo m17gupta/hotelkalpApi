@@ -26,6 +26,8 @@ def module_status(session: SessionContext = Depends(require_permission("finance.
         config = ledger_configuration()
         configured = True
         selected = bool(config["bindings"].get(str(session.tenant_id)))
+        if os.environ.get("KALP_LEDGER_LOCAL_BUSINESS_ID"):
+            selected = str(session.tenant_id) == os.environ["KALP_LEDGER_LOCAL_BUSINESS_ID"]
     except HTTPException:
         configured, selected = False, False
     entitled = False
@@ -89,6 +91,12 @@ async def ledger_request(action: str, request: Request, session: SessionContext 
         raise HTTPException(404, "Unknown Ledger operation")
     access = host_access(db, session)
     require_action(access, action)
+    from app.api.routes.finance_register import capabilities, check
+    from app.db.models import BusinessAllocationModel
+    assignment = db.get(BusinessAllocationModel, session.tenant_id)
+    # Preserve legacy grants until an explicit Accounting allocation exists.
+    if assignment and "accounting.workspace" in (assignment.modules_json or {}):
+        check(await capabilities(session, db), "accounting.ledger")
     if action == "tax-source":
         # Read the existing Business billing record only. No new billing/profile record.
         result = {"businessId": access["businessId"], "source": "business_billing", "status": "unavailable"}

@@ -1068,6 +1068,16 @@ def client(tmp_path: Path, monkeypatch) -> ApiTestClient:
     app = create_app()
     init_db(settings)
 
+    # The production catalog is migration-owned. Include its lookup tables
+    # only in the guarded in-memory client so permission checks reach the route.
+    if settings.database_url == "sqlite:///:memory:" and os.environ.get("KALP_ENV") == "test":
+        from app.db.models import CatalogVerticalModel, CatalogModuleModel
+        from app.services.catalog_cache import invalidate_db_catalog_cache
+        with get_session_factory(settings.database_url)() as catalog_db:
+            for model in (CatalogVerticalModel, CatalogModuleModel):
+                model.__table__.create(catalog_db.get_bind(), checkfirst=True)
+        invalidate_db_catalog_cache()
+
     # Seed platform_control and default agency for tests
     session_factory = get_session_factory(settings.database_url)
     with session_factory() as session:

@@ -41,6 +41,7 @@ TOOLS = {
     "hotel_list_housekeeping": _read("hotel.operations.read", public=False), "hotel_list_maintenance": _read("hotel.operations.read", public=False),
     "hotel_prepare_invoice": _write("hotel.finance.manage", destructive=True),
     "hotel_issue_invoice": _write("hotel.finance.manage", destructive=True),
+    "finance_review_totals": _read("finance.register.read", public=False),
     "hotel_read_invoice": _read("hotel.finance.read", public=False), "hotel_download_invoice": _read("hotel.finance.read", public=False),
     "hotel_create_booking": _write("hotel.reservations.manage"), "hotel_update_booking_status": _write("hotel.reservations.manage", public=True, destructive=True),
     "hotel_create_guest": _write("hotel.reservations.manage"),

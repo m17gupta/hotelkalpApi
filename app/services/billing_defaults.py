@@ -84,6 +84,7 @@ class BillingSettings(BaseModel):
 async def read_settings(database):
     row = await database["document_settings"].find_one({"_id": "billing"})
     safe = deepcopy(row or {})
+    safe.pop("streamNumbering", None)  # Owned by the focused series endpoint.
     # A damaged historical optional image must not block financial operations.
     from app.services.brand_assets import embedded_image
     if safe.get('logoMode') == 'custom':

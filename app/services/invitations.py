@@ -612,8 +612,18 @@ def get_user_accessible_workspaces(db: Session, user: UserModel) -> list[dict[st
     # Case 3: Scope Memberships (explicit project grants)
     if role in AGENCY_MANAGERS and user.agency_id:
         from app.services.agency_business_access import shared_businesses
-        for link in shared_businesses(db, user.agency_id):
-            tenant = db.get(TenantModel, link.tenant_id)
+        shared_links = list(shared_businesses(db, user.agency_id))
+        missing_shared_ids = [str(link.tenant_id) for link in shared_links if str(link.tenant_id) not in workspaces]
+        shared_tenants = (
+            {
+                str(t.id): t
+                for t in db.scalars(select(TenantModel).where(TenantModel.id.in_(missing_shared_ids))).all()
+            }
+            if missing_shared_ids
+            else {}
+        )
+        for link in shared_links:
+            tenant = shared_tenants.get(str(link.tenant_id))
             if tenant and str(tenant.id) not in workspaces:
                 workspaces[str(tenant.id)] = {'id': str(tenant.id), 'name': tenant.display_name or tenant.slug,
                     'slug': tenant.slug, 'role': link.role_name, 'isPrimary': False, 'scopeType': 'agency_delegated',
@@ -628,25 +638,36 @@ def get_user_accessible_workspaces(db: Session, user: UserModel) -> list[dict[st
         )
     ).all()
 
-    for m in memberships:
-        tenant = db.get(TenantModel, m.scope_id)
-        if tenant and str(tenant.id) not in workspaces:
-            # Check custom role within membership
-            membership_role = db.scalar(
-                select(ScopeMembershipRoleModel.role_name).where(
-                    ScopeMembershipRoleModel.membership_id == m.id,
-                    ScopeMembershipRoleModel.status == "active",
-                )
+    candidate_memberships = [m for m in memberships if str(m.scope_id) not in workspaces]
+    if candidate_memberships:
+        tenant_ids = list({str(m.scope_id) for m in candidate_memberships})
+        membership_ids = [m.id for m in candidate_memberships]
+        tenants_by_id = {
+            str(t.id): t
+            for t in db.scalars(select(TenantModel).where(TenantModel.id.in_(tenant_ids))).all()
+        }
+        roles_by_membership: dict[Any, str] = {}
+        for m_id, role_name in db.execute(
+            select(ScopeMembershipRoleModel.membership_id, ScopeMembershipRoleModel.role_name).where(
+                ScopeMembershipRoleModel.membership_id.in_(membership_ids),
+                ScopeMembershipRoleModel.status == "active",
             )
-            workspaces[str(tenant.id)] = {
-                "id": str(tenant.id),
-                "name": tenant.display_name or tenant.slug,
-                "slug": tenant.slug,
-                "role": membership_role or user.role or "tenant_staff",
-                "isPrimary": str(tenant.id) == str(user.tenant_id),
-                "scopeType": "membership",
-                "vertical": tenant.vertical_packs, "businessType": tenant.business_type,
-            }
+        ).all():
+            roles_by_membership.setdefault(m_id, role_name)
+
+        for m in candidate_memberships:
+            tenant = tenants_by_id.get(str(m.scope_id))
+            if tenant and str(tenant.id) not in workspaces:
+                membership_role = roles_by_membership.get(m.id)
+                workspaces[str(tenant.id)] = {
+                    "id": str(tenant.id),
+                    "name": tenant.display_name or tenant.slug,
+                    "slug": tenant.slug,
+                    "role": membership_role or user.role or "tenant_staff",
+                    "isPrimary": str(tenant.id) == str(user.tenant_id),
+                    "scopeType": "membership",
+                    "vertical": tenant.vertical_packs, "businessType": tenant.business_type,
+                }
 
     # Case 4: Primary tenant on user record
     if user.tenant_id and str(user.tenant_id) not in workspaces:

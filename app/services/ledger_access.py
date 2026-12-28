@@ -35,6 +35,8 @@ def host_access(db: Session, session: SessionContext) -> dict:
     ).filter(UserRoleAssignmentModel.user_id == user.id,
              RolesList.tenant_id == tenant.id, RolePermissionsList.status == "active").all()
     permissions = sorted({row[0] for row in names if row[0].startswith("finance.") and row[0] != "finance.module.manage"})
+    if session.role_context_role:
+        permissions = sorted(set(permissions).intersection(session.permissions or ()))
     if "finance.workspace.access" not in permissions:
         raise HTTPException(403, "Assign Ledger access through a role scoped to this Business")
     return {"permissions": permissions, "businessId": str(tenant.id),

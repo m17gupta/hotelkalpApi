@@ -41,6 +41,9 @@ def workspace_principal(session: SessionContext, config: dict, access: dict | No
         raise HTTPException(401, "Authentication required")
     if "finance.workspace.access" not in (session.permissions or []):
         raise HTTPException(403, "Ledger workspace access is not assigned")
+    local_business = os.environ.get("KALP_LEDGER_LOCAL_BUSINESS_ID")
+    if local_business and str(session.tenant_id) != local_business:
+        raise HTTPException(403, "This local Ledger is restricted to the selected business")
     workspace_id = config["bindings"].get(str(session.tenant_id))
     legacy = isinstance(workspace_id, str)
     if not workspace_id and access:

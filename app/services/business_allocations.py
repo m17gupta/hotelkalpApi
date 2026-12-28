@@ -97,7 +97,14 @@ VERTICALS = {
         },
     },
 }
+FINANCE_APPS = {
+    "finance": ["finance.register", "finance.hotel_projection", "finance.insights"],
+    "expenses": ["expenses.history", "expenses.capture"],
+    "accounting": ["accounting.ledger"],
+}
 SHARED = {
+    "qr.workspace": ["qr.pages", "qr.analytics", "qr.placements", "qr.passes"],
+    **{name + ".workspace": features for name, features in FINANCE_APPS.items()},
     "map.workspace": ["map.directions", "map.nearby", "map.3d"],
     "appointments.workspace": ["appointments.booking"],
     "discounts.workspace": ["discounts.coupons", "discounts.manual"],
@@ -105,10 +112,15 @@ SHARED = {
     "branding.workspace": ["presence.branding"],
     "cms.workspace": ["cms.website", "cms.blogs", "cms.forms", "cms.testimonials", "cms.projects", "cms.seo"],
     "growth.workspace": ["growth.studio", "growth.social_calendar"],
+    "events.workspace": ["events.schedule", "events.menu", "events.passes", "events.publishing"],
+    "laundry.workspace": ["laundry.catalog", "laundry.orders", "laundry.processing", "laundry.delivery", "laundry.contracts"],
     "crm.workspace": [],
     "media.workspace": ["media.assets"],
 }
 MODULE_DEFINITIONS = {
+    **{name + ".workspace": {"label": name.title(), "group": "Shared business tools", "owner": name,
+    "qr.workspace": {"label":"QR & Smart Links", "group":"Shared business tools", "owner":"qr", "applicability":["*"], "controlKind":"shared-module"},
+        "applicability": ["*"], "controlKind": "shared-module"} for name in FINANCE_APPS},
     "map.workspace": {"label":"Business Map", "group":"Presence", "owner":"presence", "applicability":["*"], "controlKind":"shared-module"},
     "appointments.workspace": {"label": "Appointments", "group": "Shared business tools", "owner": "appointments", "applicability": ["*"], "controlKind": "shared-module"},
     "discounts.workspace": {"label": "Coupons & discounts", "group": "Shared business tools", "owner": "discounts", "applicability": ["*"], "controlKind": "shared-module"},
@@ -116,12 +128,15 @@ MODULE_DEFINITIONS = {
     "branding.workspace": {"label": "Branding", "group": "Presence", "owner": "presence", "applicability": ["*"], "controlKind": "shared-module"},
     "cms.workspace": {"label": "Website CMS", "group": "Presence", "owner": "presence", "applicability": ["*"], "controlKind": "shared-module"},
     "growth.workspace": {"label": "Growth Studio", "group": "Presence", "owner": "presence", "applicability": ["*"], "controlKind": "shared-module"},
+    "events.workspace": {"label": "Events", "group": "Shared business tools", "owner": "events", "applicability": ["*"], "controlKind": "shared-module"},
+    "laundry.workspace": {"label": "Laundry operations", "group": "Shared business tools", "owner": "laundry", "applicability": ["*"], "controlKind": "shared-module"},
     "crm.workspace": {"label": "CRM · Contacts", "group": "Shared business tools", "owner": "crm", "applicability": ["*"], "controlKind": "shared-module"},
     "media.workspace": {"label": "Media Library", "group": "Shared business tools", "owner": "media", "applicability": ["*"], "controlKind": "shared-module"},
 }
 SETTINGS_BINDINGS = {
     "appointments.workspace": {
         "label": "Appointment settings", "feature": "appointments.booking",
+    "qr.workspace": {"label":"QR settings", "feature":"qr.pages", "readPermission":"qr.read", "managePermission":"qr.manage", "destination":"qr/settings", "state":"ready"},
         "readPermission": "appointments.read", "managePermission": "appointments.settings.manage",
         "destination": "appointments/settings", "state": "ready",
         "reason": "Business-scoped services, scheduling, intake questions and governed email preferences. CMS is optional.",
@@ -154,7 +169,7 @@ SETTINGS_BINDINGS = {
         "reason": "Warehouse and stock APIs exist, but Workspace has no governed inventory-settings destination yet.",
     },
     "hotel.kitchen": {
-        "label": "Hotel Restaurant billing settings (legacy)",
+        "label": "Restaurant billing settings (legacy Hotel access)",
         "feature": "hotel.kitchen.settings",
         "readPermission": "hotel.finance.read",
         "managePermission": "hotel.finance.manage",
@@ -204,6 +219,12 @@ SETTINGS_BINDINGS = {
         "destination": "settings/clinic", "state": "ready",
         "reason": "Facility type, departments, doctor schedules, beds/wards, token prefix and billing defaults.",
     },
+    "laundry.workspace": {
+        "label": "Laundry settings", "feature": "laundry.catalog",
+        "readPermission": "laundry.catalog.read", "managePermission": "laundry.settings.manage",
+        "destination": "laundry", "state": "ready",
+        "reason": "Business-scoped services, rates and optional order, processing, delivery and contract workflows.",
+    },
 }
 FEATURE_DEFINITIONS = {
     "map.directions": {"label":"Directions"},
@@ -225,6 +246,11 @@ FEATURE_DEFINITIONS = {
     "growth.studio": {"label": "Growth workspace"},
     "growth.social_calendar": {"label": "Social calendar"},
     "media.assets": {"label": "Business-owned assets"},
+    "laundry.catalog": {"label": "Items, services and piece/kg/express rates"},
+    "laundry.orders": {"label": "Orders, receipts, due dates, condition photos, tags and partial handover"},
+    "laundry.processing": {"label": "Batches, machines, staff, QC and rewash"},
+    "laundry.delivery": {"label": "Pickup/delivery slots, routes and rider confirmation"},
+    "laundry.contracts": {"label": "Bulk contracts, customer rates, linen counts and monthly billing"},
     "commerce.orders.cart": {"label": "Cart & checkout"},
     "commerce.orders.abandoned_cart": {"label": "Abandoned cart recovery"},
     "commerce.orders.coupons": {"label": "Coupons & promos"},
@@ -284,8 +310,8 @@ ADDON_PRICING = {
 }
 
 ONBOARDING_PRESETS = {
- "hotel.full_service": {"label":"Full-service Hotel","description":"Starting selection for a staffed property with operations, finance and legacy Hotel Restaurant.","vertical":"hotel","modules":["hotel.properties","hotel.reservations","hotel.operations","hotel.finance","hotel.kitchen"],"features":"all-selected-modules"},
- "hotel.independent_stay": {"label":"Independent / holiday stay","description":"Starting selection for rooms, reservations and pricing without legacy Hotel Restaurant operations.","vertical":"hotel","modules":["hotel.properties","hotel.reservations","hotel.finance"],"features":"all-selected-modules"},
+ "hotel.full_service": {"label":"Full-service Hotel","description":"Starting selection for a staffed property with operations, finance and the original Hotel Restaurant setup.","vertical":"hotel","modules":["hotel.properties","hotel.reservations","hotel.operations","hotel.finance","hotel.kitchen"],"features":"all-selected-modules"},
+ "hotel.independent_stay": {"label":"Independent / holiday stay","description":"Starting selection for rooms, reservations and pricing without the Restaurant add-on.","vertical":"hotel","modules":["hotel.properties","hotel.reservations","hotel.finance"],"features":"all-selected-modules"},
 }
 ANALYTICS_PROVIDER_DEFAULT = {"state":"unavailable","module":None,"source":None,"scope":"selected business","reason":"No certified vertical analytics provider is registered."}
 ANALYTICS_PROVIDERS = {
@@ -304,7 +330,7 @@ def _definitions():
  for vertical,value in VERTICALS.items():
   for module in value['modules']:
    definitions[module]={
-    'label':'Hotel Restaurant (legacy Kitchen)' if module == 'hotel.kitchen' else module.replace('.', ' · ').replace('_',' ').title(), 'group':value['label'],
+    'label':'Restaurant (legacy Hotel access)' if module == 'hotel.kitchen' else module.replace('.', ' · ').replace('_',' ').title(), 'group':value['label'],
     'owner':vertical,'applicability':[vertical],
     'controlKind':'optional-add-on' if module in {'commerce.inventory','hotel.kitchen','hotel.nearby','hotel.rate_benchmarking'} else 'vertical-module',
    }
@@ -319,6 +345,8 @@ def _feature_definitions():
  owners={feature:module for vertical in VERTICALS.values() for module,features in vertical['modules'].items() for feature in features}
  owners.update({feature:module for module,features in SHARED.items() for feature in features})
  for feature,owner in owners.items():
+  if owner=='hotel.kitchen':
+   definitions[feature]={'label':'Restaurant · '+feature.rsplit('.',1)[-1].replace('_',' ').title()}
   definitions[feature]={**definitions.get(feature,{'label':feature.replace('.', ' · ').replace('_',' ').title()}),'owner':owner,'controlKind':'capability'}
  return definitions
 
@@ -362,7 +390,7 @@ QUOTA_SUPPORT={
 FEATURE_SUPPORT={
  'media.assets': {'state':'enforced','reason':'Business media routes require the shared Media module and media read/manage permission. Storage limits remain unenforced until an authoritative meter is connected.'},
  'commerce.catalog.products': {'state':'enforced','reason':'Commerce product routes enforce allocation plus capability and permission.'},
- 'hotel.kitchen.menu': {'state':'enforced','reason':'Hotel Kitchen reads enforce allocation plus Hotel activation and permission.'},
+ 'hotel.kitchen.menu': {'state':'enforced','reason':'Hotel Restaurant reads enforce allocation plus Hotel activation and permission.'},
  'hotel.properties.rooms': {'state':'enforced','reason':'Hotel room routes enforce the saved module and feature after business and user permission checks.'},
  'hotel.properties.room_types': {'state':'enforced','reason':'Hotel room-type and settings routes enforce the saved module and feature after business and user permission checks.'},
  'hotel.properties.hotel_amenities': {'state':'enforced','reason':'Hotel amenity routes enforce the saved business feature.'},
@@ -370,9 +398,9 @@ FEATURE_SUPPORT={
  'hotel.reservations.bookings': {'state':'enforced','reason':'Hotel booking routes enforce the saved Reservations module and feature after business and user permission checks.'},
  'hotel.reservations.booking_sources': {'state':'enforced','reason':'Booking-source routes enforce the saved Reservations feature; walk-in is an origin, not a check-in method.'},
  'hotel.nearby.places': {'state':'enforced','reason':'Nearby-place routes enforce the optional property-scoped add-on. Legacy businesses retain their historical switch until migrated.'},
- 'hotel.kitchen.order_invoices': {'state':'enforced','reason':'Property-scoped Kitchen invoice reads require this feature and include only proven Kitchen order sources.'},
- 'hotel.kitchen.settings': {'state':'enforced','reason':'Kitchen food/order billing settings reads require this feature and Hotel finance read access.'},
- 'hotel.finance.stay_invoices': {'state':'enforced','reason':'Stay-invoice routes enforce Hotel Finance independently from Kitchen order invoices.'},
+ 'hotel.kitchen.order_invoices': {'state':'enforced','reason':'Property-scoped Restaurant invoice reads require this feature and include only proven Restaurant order sources.'},
+ 'hotel.kitchen.settings': {'state':'enforced','reason':'Restaurant billing settings reads require this feature and Hotel finance read access.'},
+ 'hotel.finance.stay_invoices': {'state':'enforced','reason':'Stay-invoice routes enforce Hotel Finance independently from Restaurant order invoices.'},
  'hotel.finance.pricing_rules': {'state':'enforced','reason':'Property pricing and pricing-rule routes enforce Hotel Finance and its feature.'},
  'travel.packages.packages': {'state':'enforced','reason':'Travel package routes enforce the saved tenant-scoped module and feature after user permission checks.'},
  'travel.packages.locations': {'state':'enforced','reason':'Travel locations and day-type catalogue routes enforce the saved package catalogue feature.'},
@@ -382,10 +410,10 @@ FEATURE_SUPPORT={
  'travel.transfers.associations': {'state':'package-associated','reason':'Packages already retain transfer references and itinerary transfer associations. A dedicated Hotel-reservation transfer endpoint is not yet available.'},
  'travel.hotel_allocations.supplier_stays': {'state':'enforced','reason':'Supplier-stay and Hotel allocation routes require the optional add-on plus Travel booking permission.'},
  'travel.hotel_allocations.reservations': {'state':'definition-only','reason':'Dynamic operated-room allocation exists only for a mixed Hotel + Travel business with separate Hotel authority; standard Travel accommodation uses supplier stays.'},
- 'travel.finance.invoices': {'state':'enforced','reason':'Travel invoice and ledger routes enforce Travel Finance independently from Hotel stay and Kitchen order invoices.'},
+ 'travel.finance.invoices': {'state':'enforced','reason':'Travel invoice and ledger routes enforce Travel Finance independently from Hotel stay and Restaurant order invoices.'},
  'travel.finance.invoice_settings': {'state':'enforced','reason':'Travel invoice-settings routes enforce the saved Finance feature and finance permission.'},
  'hotel.analytics.bookings': {'state':'enforced','reason':'Property-scoped Hotel booking reports require Hotel Analytics assignment and reservation read permission.'},
- 'hotel.analytics.stay_revenue': {'state':'data-limited','reason':'Stay revenue is reported separately from Kitchen order revenue and is unavailable when invoice evidence is absent.'},
+ 'hotel.analytics.stay_revenue': {'state':'data-limited','reason':'Stay revenue is reported separately from Restaurant order revenue and is unavailable when invoice evidence is absent.'},
  'hotel.rate_benchmarking.competitive_rates': {'state':'enforced','reason':'Property-private, manually sourced comparable public rates; never an automatic pricing feed or repricing authority.'},
  'travel.analytics.bookings': {'state':'enforced','reason':'Tenant-scoped Travel booking analytics distinguish created bookings from departure dates.'},
  'travel.analytics.invoice_revenue': {'state':'data-limited','reason':'Invoice totals are separate from payments and remain unavailable when authoritative invoice evidence is absent.'},
@@ -424,7 +452,7 @@ def catalog():
         "notes": [
             "Assignment does not grant user permissions.",
             "Usage is unknown where no authoritative meter exists.",
-            "Kitchen invoices are Hotel order invoices; assignment does not issue a fiscal invoice.",
+            "Restaurant invoices are Hotel order invoices; assignment does not issue a fiscal invoice.",
         ],
     }
 
@@ -499,6 +527,16 @@ def serialize(tenant,row):
  base["modules"]["map.workspace"]=bool(row and (row.modules_json or {}).get("map.workspace") is True)
  for feature in SHARED["map.workspace"]:
   base["features"][feature]=base["modules"]["map.workspace"] and (row.features_json or {}).get(feature) is True
+ # Hotel activation is controlled by its live business switch during rollout.
+ hotel='hotel' in base['assignedPacks']
+ base['modules']['events.workspace']=hotel or bool(row and (row.modules_json or {}).get('events.workspace') is True)
+ for key in SHARED['events.workspace']:
+  base['features'][key]=hotel or (base['modules']['events.workspace'] and (row.features_json or {}).get(key) is True)
+ for name, keys in FINANCE_APPS.items():
+  module=name+'.workspace'
+  base['modules'][module]=bool(row and (row.modules_json or {}).get(module) is True)
+  for key in keys:
+   base['features'][key]=base['modules'][module] and (row.features_json or {}).get(key) is True
  settings=[{'module':module,**binding} for module,binding in SETTINGS_BINDINGS.items() if base['modules'].get(module) is True and (not binding.get('feature') or base['features'].get(binding['feature']) is True)]
  return {'contractVersion':CATALOG_VERSION,'tenantId':str(tenant.id),'slug':tenant.slug,'name':tenant.display_name,**base,'tags':list(row.tags_json or []) if row else [],'settingsBindings':settings,'permissionsSeparate':True,'usage':{key:{'limit':value,'used':None,'state':'usage-unavailable','enforcement':QUOTA_SUPPORT.get(key,{}).get('enforcement','unknown')} for key,value in base['quotas'].items()},'observedAt':datetime.now(UTC).isoformat()}
 
@@ -535,12 +573,25 @@ def business_index(db,search=None,vertical=None,module=None,addon=None,tag=None,
   facets['state']['active' if item['modules'] else 'unknown' if item['unknownModules'] else 'inactive']+=1
  return {'items':rows,'total':len(rows),'facets':facets,'taxonomyVersion':CATALOG_VERSION,'aliases':VERTICAL_ALIASES,'authorizationNote':'Facets describe persisted scope; they never grant access.'}
 
+def event_catalog_access(db):
+ from sqlalchemy import inspect
+ from app.services.catalog_cache import get_inactive_keys_cached
+ # The operational Hotel switch predates installation of the shared catalogue.
+ if not inspect(db.connection()).has_table('catalog_modules'):
+  return True, set(SHARED['events.workspace'])
+ inactive=get_inactive_keys_cached(db)
+ return 'events.workspace' not in inactive['modules'], set(SHARED['events.workspace'])-inactive['features']
+
 def read(db,tenant_id):
  tenant=db.get(TenantModel,tenant_id)
  if not tenant: raise LookupError('Business not found.')
  return serialize(tenant,db.get(BusinessAllocationModel,tenant_id))
 
 def require_module(db, tenant_id, key):
+ from app.services.catalog_cache import get_inactive_keys_cached
+ inactive = get_inactive_keys_cached(db)
+ if key in inactive['modules']:
+  raise PermissionError(f'{key} is currently inactive in the platform catalog.')
  row=db.get(BusinessAllocationModel,tenant_id) if tenant_id else None
  if row is not None and row.modules_json.get(key) is not True:
   raise PermissionError(f'{key} is not assigned to this business.')
@@ -549,6 +600,10 @@ def require_module(db, tenant_id, key):
  return None if row is None else True
 
 def require_feature(db, tenant_id, key):
+ from app.services.catalog_cache import get_inactive_keys_cached
+ inactive = get_inactive_keys_cached(db)
+ if str(key).lower() in inactive['features']:
+  raise PermissionError(f'{key} is currently inactive in the platform catalog.')
  row=db.get(BusinessAllocationModel,tenant_id) if tenant_id else None
  if row is not None and key in (row.features_json or {}) and row.features_json.get(key) is not True:
   raise PermissionError(f'{key} is not assigned to this business.')
@@ -558,6 +613,32 @@ def require_feature(db, tenant_id, key):
    if row.modules_json.get(owner) is not True or any(row.modules_json.get(parent) is not True for parent in MODULE_DEPENDENCIES.get(owner,[])):
     raise PermissionError(f'{key} is unavailable because its module dependency is not assigned.')
  return None if row is None else True
+
+def catalog_from_db(db: Session) -> dict:
+ from app.services.catalog_cache import load_db_catalog
+ snap = load_db_catalog(db)
+ fallback = catalog()
+ shared = dict(snap['shared'])
+ definitions = dict(snap['moduleDefinitions'])
+ choices = dict(snap['featureDefinitions'])
+ for app, keys in FINANCE_APPS.items():
+  module = app + '.workspace'
+  if module in definitions:
+   continue
+  shared[module] = keys
+  definitions[module] = fallback['moduleDefinitions'][module]
+  for key in keys:
+   choices[key] = fallback['featureDefinitions'][key]
+ return {
+  **fallback,
+  "source": f"PostgreSQL catalog_verticals & catalog_modules (cache: {snap.get('cacheSource')})",
+  "verticals": [{"key": key, **value} for key, value in snap["verticals"].items()],
+  "sharedModules": shared,
+  "moduleDefinitions": definitions,
+  "featureDefinitions": choices,
+  "inactiveModules": snap["inactiveModules"],
+  "inactiveFeatures": snap["inactiveFeatures"],
+ }
 
 def save(db,tenant_id,payload,actor):
  _validate_catalog()
@@ -569,6 +650,26 @@ def save(db,tenant_id,payload,actor):
  allowed=set(VERTICALS); packs=list(dict.fromkeys(payload.assignedPacks))
  if payload.primaryVertical not in packs or any(p not in allowed for p in packs): raise ValueError('Choose a registered primary vertical and assigned packs.')
  module_catalog={key for p in packs for key in VERTICALS[p]['modules']}|set(SHARED)
+ # Preserve explicit Events choices when older clients omit the whole family.
+ for name, keys in FINANCE_APPS.items():
+  module=name+'.workspace'
+  if module not in payload.modules and not set(keys).intersection(payload.features):
+   payload.modules[module]=bool(row and (row.modules_json or {}).get(module) is True)
+   for key in keys:
+    payload.features[key]=payload.modules[module] and (row.features_json or {}).get(key) is True
+ if 'events.workspace' not in payload.modules and not set(SHARED['events.workspace']).intersection(payload.features):
+  payload.modules['events.workspace']=bool(row and row.modules_json.get('events.workspace') is True)
+  for key in SHARED['events.workspace']:
+   payload.features[key]=payload.modules['events.workspace'] and (row.features_json or {}).get(key) is True
+ # Preserve Laundry state when an older allocation client omits the new family.
+ if 'laundry.workspace' not in payload.modules and not set(SHARED['laundry.workspace']).intersection(payload.features):
+  payload.modules['laundry.workspace']=bool(row and (row.modules_json or {}).get('laundry.workspace') is True)
+  for key in SHARED['laundry.workspace']:
+   payload.features[key]=payload.modules['laundry.workspace'] and (row.features_json or {}).get(key) is True
+ if 'qr.workspace' not in payload.modules and not set(SHARED['qr.workspace']).intersection(payload.features):
+  payload.modules['qr.workspace']=bool(row and (row.modules_json or {}).get('qr.workspace') is True)
+  for key in SHARED['qr.workspace']:
+   payload.features[key]=payload.modules['qr.workspace'] and (row.features_json or {}).get(key) is True
  # Older allocation forms omit the entire map family. Preserve its saved state.
  if 'map.workspace' not in payload.modules and not set(SHARED['map.workspace']).intersection(payload.features):
   payload.modules['map.workspace']=bool(row and (row.modules_json or {}).get('map.workspace') is True)
@@ -596,6 +697,9 @@ def save(db,tenant_id,payload,actor):
  if payload.modules.get('crm.workspace') is True or 'crm_contacts' in ((row.quotas_json or {}) if row else {}): allowed_quotas.add('crm_contacts')
  if not set(payload.quotas).issubset(allowed_quotas): raise ValueError('A quota does not apply to the selected vertical packs.')
  quotas={**preset_quotas(packs,payload.usagePreset),**payload.quotas}
+ if payload.modules.get('qr.workspace') is True and (row is None or (row.modules_json or {}).get('qr.workspace') is not True or (payload.features.get('qr.pages') is True and (row.features_json or {}).get('qr.pages') is not True)):
+  from app.db.migrate_qr import ensure_tables
+  ensure_tables(db)
  if row is None:
   row=BusinessAllocationModel(tenant_id=tenant_id,revision=1,primary_vertical=payload.primaryVertical,assigned_packs_json=packs,modules_json=payload.modules,features_json=payload.features,usage_preset=payload.usagePreset,quotas_json=quotas,tags_json=payload.tags,updated_by=actor);db.add(row)
  else:

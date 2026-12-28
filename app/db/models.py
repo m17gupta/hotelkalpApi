@@ -2138,3 +2138,41 @@ class PlatformVerticalConfigModel(TimestampMixin, Base):
     questions: Mapped[list[dict[str, Any]]] = mapped_column(JSON().with_variant(JSONB(), "postgresql"), default=list)
     defaults: Mapped[dict[str, Any]] = mapped_column(JSON().with_variant(JSONB(), "postgresql"), default=dict)
     status: Mapped[str] = mapped_column(String(32), default="active", index=True)
+
+
+class CatalogVerticalModel(TimestampMixin, Base):
+    """Managed catalog vertical with slug, title, status, and insights."""
+
+    __tablename__ = "catalog_verticals"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
+    slug: Mapped[str] = mapped_column(String(100), unique=True, index=True, nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    tagline: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    industry: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    status: Mapped[str] = mapped_column(String(32), default="active", index=True, nullable=False)
+    insights: Mapped[dict[str, Any]] = mapped_column(
+        JSON().with_variant(JSONB(), "postgresql"), default=dict, nullable=False
+    )
+
+
+class CatalogModuleModel(TimestampMixin, Base):
+    """Managed catalog module linked to a vertical slug, or null when shared."""
+
+    __tablename__ = "catalog_modules"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
+    slug: Mapped[str] = mapped_column(String(120), unique=True, index=True, nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), default="active", index=True, nullable=False)
+    type: Mapped[str] = mapped_column(String(16), nullable=False, index=True)  # "shared" | "vertical"
+    tier: Mapped[str] = mapped_column(String(32), default="essential", index=True, nullable=False)  # "essential" | "extra"
+    vertical: Mapped[str | None] = mapped_column(
+        String(100),
+        ForeignKey("catalog_verticals.slug", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
+    )
+    features: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSON().with_variant(JSONB(), "postgresql"), default=list, nullable=False
+    )

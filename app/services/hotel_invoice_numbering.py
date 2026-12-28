@@ -29,9 +29,11 @@ async def validate_setup(db, setup, namespace='hotel'):
             raise HTTPException(409, f"{kind} series has advanced. Reload its last issued number before saving.")
 
 
-async def next_number(db, setup, kind, booking_id, namespace='hotel'):
+async def next_number(db, setup, kind, booking_id, namespace='hotel', *, stream='rooms'):
     series = setup[kind]
     key = f"{setup['fiscalYear']}:{kind}"
+    if stream != 'rooms':
+        key = f"{stream}:{key}"
     # Atomic floor and increment are separate: interleaving cannot lower or reuse a value.
     await db[f'{namespace}_invoice_counters'].update_one({'_id': key}, {'$max': {'value': series['lastIssued']}}, upsert=True)
     counter = await db[f'{namespace}_invoice_counters'].find_one_and_update({'_id': key}, {'$inc': {'value': 1}}, return_document=ReturnDocument.AFTER)
